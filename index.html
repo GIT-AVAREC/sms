@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>WhatsApp Clone - Файлы и фото</title>
+    <style>
+        :root {
+            --primary: #25D366;
+            --bg: #111b21;
+            --chat-bg: #0b141a;
+            --my-msg: #005c4b;
+            --others-msg: #202c33;
+            --text-main: #e9edef;
+            --accent: #00a884;
+            --danger: #e74c3c;
+            --secret-bg: #1a0a2e;
+            --secret-msg: #4a1d6a;
+            --secret-accent: #c084fc;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            overflow: hidden;
+            background: var(--bg);
+            color: var(--text-main);
+        }
+
+        #app-container {
+            display: flex;
+            width: 200%;
+            height: 100%;
+            transition: transform 0.3s ease;
+        }
+
+        body.in-chat #app-container {
+            transform: translateX(-50%);
+        }
+
+        body.in-secret #app-container {
+            transform: translateX(-50%);
+        }
+
+        #contact-screen, #chat-screen {
+            width: 50%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            padding: 15px;
+            background: #202c33;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .header.secret {
+            background: linear-gradient(135deg, #2d1b4e, #1a0a2e);
+            border-bottom: 1px solid var(--secret-accent);
+        }
+
+        .header h3 {
+            margin: 0;
+            color: var(--primary);
+        }
+
+        .header.secret h3 {
+            color: var(--secret-accent);
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 0;
+        }
+
+        .chat-title {
+            flex: 1;
+            font-weight: 500;
+        }
+
+        .secret-indicator {
+            font-size: 10px;
+            color: var(--secret-accent);
+            opacity: 0.8;
+            margin-left: 4px;
+        }
+
+        .clear-btn {
+            background: none;
+            border: none;
+            color: var(--danger);
+            font-size: 20px;
+            cursor: pointer;
+            padding: 6px 10px;
+            border-radius: 20px;
+            transition: background 0.2s;
+        }
+
+        .clear-btn:hover {
+            background: rgba(231, 76, 60, 0.2);
+        }
+
+        #messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background-color: var(--chat-bg);
+        }
+
+        #messages.secret {
+            background: linear-gradient(180deg, #0d0618, #150a28);
+        }
+
+        .msg {
+            max-width: 80%;
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-size: 14px;
+            margin: 2px 0;
+            word-wrap: break-word;
+        }
+
+        .msg.my {
+            align-self: flex-end;
+            background: var(--my-msg);
+        }
+
+        .msg.others {
+            align-self: flex-start;
+            background: var(--others-msg);
+        }
+
+        #messages.secret .msg.my {
+            background: var(--secret-msg);
+            border: 1px solid rgba(192, 132, 252, 0.3);
+        }
+
+        #messages.secret .msg.others {
+            background: #2d1b4e;
+            border: 1px solid rgba(192, 132, 252, 0.2);
+        }
+
+        .msg-sender {
+            font-size: 10px;
+            opacity: 0.6;
+            margin-bottom: 4px;
+        }
+
+        .file-attachment {
+            margin-top: 6px;
+        }
+
+        .file-attachment img {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .file-attachment a {
+            color: var(--accent);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0,0,0,0.3);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .file-attachment a:hover {
+            background: rgba(0,0,0,0.5);
+        }
+
+        #messages.secret .file-attachment a {
+            color: var(--secret-accent);
+        }
+
+        .input-panel {
+            background: #202c33;
+            padding: 10px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .input-panel.secret {
+            background: linear-gradient(135deg, #2d1b4e, #1a0a2e);
+            border-top: 1px solid var(--secret-accent);
+        }
+
+        .input-panel input[type="text"] {
+            flex: 1;
+            border: none;
+            padding: 12px;
+            border-radius: 20px;
+            background: #2a3942;
+            color: white;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .input-panel.secret input[type="text"] {
+            background: #2d1b4e;
+            border: 1px solid rgba(192, 132, 252, 0.3);
+        }
+
+        .input-panel.secret input[type="text"]::placeholder {
+            color: rgba(192, 132, 252, 0.6);
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 24px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .icon-btn:hover {
+            background: rgba(37, 211, 102, 0.2);
+        }
+
+        .icon-btn.danger {
+            color: var(--danger);
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .upload-indicator {
+            font-size: 12px;
+            margin-left: 8px;
+            color: var(--accent);
+        }
+
+        /* 3D Secret Chat Button */
+        .secret-btn-wrapper {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            z-index: 100;
+        }
+
+        .secret-btn {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            background: linear-gradient(145deg, #9333ea, #6d28d9);
+            box-shadow:
+                0 8px 24px rgba(147, 51, 234, 0.5),
+                0 4px 12px rgba(0, 0, 0, 0.4),
+                inset 0 2px 4px rgba(255, 255, 255, 0.3),
+                inset 0 -3px 8px rgba(0, 0, 0, 0.3);
+            transition: all 0.2s ease;
+            transform: translateY(0);
+        }
+
+        .secret-btn:hover {
+            transform: translateY(-3px);
+            box-shadow:
+                0 12px 32px rgba(147, 51, 234, 0.6),
+                0 6px 16px rgba(0, 0, 0, 0.4),
+                inset 0 2px 4px rgba(255, 255, 255, 0.3),
+                inset 0 -3px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .secret-btn:active {
+            transform: translateY(2px) scale(0.95);
+            box-shadow:
+                0 2px 8px rgba(147, 51, 234, 0.4),
+                0 1px 4px rgba(0, 0, 0, 0.4),
+                inset 0 3px 8px rgba(0, 0, 0, 0.4),
+                inset 0 -1px 2px rgba(255, 255, 255, 0.1);
+        }
+
+        .secret-btn .lock-icon {
+            filter: drop-shadow(0 1px 2px rgba(0,0,0,0.5));
+            transition: transform 0.3s ease;
+        }
+
+        .secret-btn:hover .lock-icon {
+            transform: rotate(-10deg) scale(1.1);
+        }
+
+        .secret-btn.pulse {
+            animation: pulseGlow 2s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow:
+                    0 8px 24px rgba(147, 51, 234, 0.5),
+                    0 4px 12px rgba(0, 0, 0, 0.4),
+                    inset 0 2px 4px rgba(255, 255, 255, 0.3),
+                    inset 0 -3px 8px rgba(0, 0, 0, 0.3);
+            }
+            50% {
+                box-shadow:
+                    0 8px 32px rgba(147, 51, 234, 0.8),
+                    0 4px 16px rgba(192, 132, 252, 0.4),
+                    0 0 0 4px rgba(147, 51, 234, 0.2),
+                    inset 0 2px 4px rgba(255, 255, 255, 0.3),
+                    inset 0 -3px 8px rgba(0, 0, 0, 0.3);
+            }
+        }
+
+        /* Password Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #202c33;
+            border-radius: 16px;
+            padding: 28px;
+            width: 90%;
+            max-width: 360px;
+            text-align: center;
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+            animation: modalIn 0.3s ease;
+        }
+
+        .modal-box.secret-modal {
+            background: linear-gradient(145deg, #2d1b4e, #1a0a2e);
+            border: 1px solid rgba(192, 132, 252, 0.3);
+        }
+
+        .modal-box.change-password-modal {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            max-width: 400px;
+        }
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.85) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-box h3 {
+            margin: 0 0 8px 0;
+            font-size: 18px;
+        }
+
+        .modal-box.secret-modal h3 {
+            color: var(--secret-accent);
+        }
+
+        .modal-box.change-password-modal h3 {
+            color: #38bdf8;
+        }
+
+        .modal-box p {
+            margin: 0 0 20px 0;
+            font-size: 13px;
+            opacity: 0.7;
+        }
+
+        .modal-box .lock-big {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .modal-box input[type="password"],
+        .modal-box input[type="text"] {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: 2px solid #374248;
+            background: #111b21;
+            color: white;
+            font-size: 20px;
+            text-align: center;
+            letter-spacing: 8px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .modal-box input[type="text"] {
+            letter-spacing: 2px;
+            font-size: 16px;
+            text-align: left;
+        }
+
+        .modal-box.secret-modal input[type="password"] {
+            border-color: rgba(192, 132, 252, 0.3);
+            background: #0d0618;
+        }
+
+        .modal-box.change-password-modal input[type="password"],
+        .modal-box.change-password-modal input[type="text"] {
+            border-color: rgba(56, 189, 248, 0.3);
+            background: #1e293b;
+        }
+
+        .modal-box input[type="password"]:focus,
+        .modal-box input[type="text"]:focus {
+            border-color: var(--primary);
+        }
+
+        .modal-box.secret-modal input[type="password"]:focus {
+            border-color: var(--secret-accent);
+        }
+
+        .modal-box.change-password-modal input[type="password"]:focus,
+        .modal-box.change-password-modal input[type="text"]:focus {
+            border-color: #38bdf8;
+        }
+
+        .modal-box input[type="password"].shake {
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-10px); }
+            40% { transform: translateX(10px); }
+            60% { transform: translateX(-10px); }
+            80% { transform: translateX(10px); }
+        }
+
+        .modal-error {
+            color: var(--danger);
+            font-size: 12px;
+            margin-top: 8px;
+            min-height: 18px;
+        }
+
+        .modal-success {
+            color: var(--primary);
+            font-size: 12px;
+            margin-top: 8px;
+            min-height: 18px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .modal-btn.cancel {
+            background: #374248;
+            color: white;
+        }
+
+        .modal-btn.cancel:hover {
+            background: #4a5a62;
+        }
+
+        .modal-btn.confirm {
+            background: var(--danger);
+            color: white;
+        }
+
+        .modal-btn.confirm:hover {
+            background: #c0392b;
+        }
+
+        .modal-btn.confirm.secret {
+            background: linear-gradient(145deg, #9333ea, #6d28d9);
+            color: white;
+        }
+
+        .modal-btn.confirm.secret:hover {
+            background: linear-gradient(145deg, #a855f7, #7c3aed);
+        }
+
+        .modal-btn.confirm.change-pw {
+            background: linear-gradient(145deg, #0ea5e9, #0284c7);
+            color: white;
+        }
+
+        .modal-btn.confirm.change-pw:hover {
+            background: linear-gradient(145deg, #38bdf8, #0ea5e9);
+        }
+
+        /* Secret chat notification banner */
+        .secret-banner {
+            background: linear-gradient(90deg, #9333ea, #6d28d9);
+            color: white;
+            text-align: center;
+            padding: 6px;
+            font-size: 11px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .secret-banner.active {
+            display: flex;
+        }
+
+        /* Secret badge in messages */
+        .secret-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            font-size: 10px;
+            color: var(--secret-accent);
+            background: rgba(147, 51, 234, 0.15);
+            padding: 2px 6px;
+            border-radius: 8px;
+            margin-bottom: 4px;
+        }
+
+        /* Кнопка смены паролей */
+        .change-pw-btn {
+            background: none;
+            border: none;
+            color: #38bdf8;
+            font-size: 16px;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 20px;
+            transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-left: 4px;
+        }
+
+        .change-pw-btn:hover {
+            background: rgba(56, 189, 248, 0.15);
+        }
+
+        /* Группа кнопок управления */
+        .control-buttons {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Секция паролей в модалке */
+        .pw-change-section {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(56, 189, 248, 0.15);
+        }
+
+        .pw-change-section label {
+            display: block;
+            text-align: left;
+            font-size: 12px;
+            color: #94a3b8;
+            margin-bottom: 6px;
+            margin-top: 12px;
+        }
+
+        .pw-change-section label:first-child {
+            margin-top: 0;
+        }
+
+        .pw-change-section label .current-pw {
+            color: #64748b;
+            font-size: 11px;
+            margin-left: 6px;
+        }
+
+        @media (min-width: 768px) {
+            #app-container {
+                width: 100%;
+                transform: none !important;
+            }
+            #contact-screen {
+                width: 30%;
+            }
+            #chat-screen {
+                width: 70%;
+            }
+            .back-btn {
+                display: none;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .clear-btn span,
+            .change-pw-btn span {
+                display: none;
+            }
+            .clear-btn,
+            .change-pw-btn {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="app-container">
+    <!-- Экран контактов (список чатов) -->
+    <div id="contact-screen">
+        <div class="header">
+            <h3>WhatsApp</h3>
+            <div style="flex:1"></div>
+        </div>
+        <div style="padding: 20px; text-align: center; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+            <p>Общий чат с файлами и фото</p>
+            <button onclick="document.body.classList.add('in-chat')" style="padding: 12px 24px; background: var(--primary); border: none; border-radius: 30px; cursor: pointer; color: white; font-weight: bold; margin-top: 20px;">
+                Войти в чат
+            </button>
+            <div id="myIdDisplay" style="margin-top: 30px; font-size: 12px; opacity: 0.6; word-break: break-word;"></div>
+        </div>
+    </div>
+
+    <!-- Экран чата -->
+    <div id="chat-screen">
+        <div class="secret-banner" id="secretBanner">
+            🔒 Секретный чат — сообщения не видны в общем чате
+        </div>
+        <div class="header" id="chatHeader">
+            <button class="back-btn" onclick="document.body.classList.remove('in-chat'); document.body.classList.remove('in-secret'); exitSecretChat();">❮</button>
+            <span class="chat-title" id="chatTitle">Общий чат (файлы и фото)</span>
+            <div class="control-buttons" id="controlButtons">
+                <button class="clear-btn" id="clearAllBtn" title="Очистить все сообщения">
+                    🗑️ <span>Очистить всё</span>
+                </button>
+                <button class="change-pw-btn" id="changePwBtn" title="Изменить пароли">
+                    ⚙️ <span>Пароли</span>
+                </button>
+            </div>
+        </div>
+        <div id="messages"></div>
+        <div class="input-panel" id="inputPanel">
+            <input type="text" id="msgInput" placeholder="Введите сообщение..." onkeypress="if(event.key === 'Enter') sendNewMessage()">
+            <button class="icon-btn" id="attachBtn" title="Прикрепить файл или фото">📎</button>
+            <button class="icon-btn" onclick="sendNewMessage()" title="Отправить текст">➤</button>
+        </div>
+        <!-- Скрытый input для выбора файлов -->
+        <input type="file" id="fileInput" class="file-input" accept="image/*,video/*,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.*,text/plain,audio/*">
+    </div>
+</div>
+
+<!-- 3D Секретная кнопка -->
+<div class="secret-btn-wrapper" id="secretBtnWrapper" style="display:none;">
+    <button class="secret-btn pulse" id="secretBtn" onclick="openSecretPasswordModal()" title="Секретный чат">
+        <span class="lock-icon">🔐</span>
+    </button>
+</div>
+
+<!-- Модальное окно пароля для удаления -->
+<div class="modal-overlay" id="deletePasswordModal">
+    <div class="modal-box">
+        <div class="lock-big">🗑️</div>
+        <h3>Удаление сообщений</h3>
+        <p>Введите пароль для подтверждения удаления ВСЕХ сообщений</p>
+        <input type="password" id="deletePasswordInput" placeholder="••••••" maxlength="20" onkeypress="if(event.key === 'Enter') confirmDeleteWithPassword()">
+        <div class="modal-error" id="deletePasswordError"></div>
+        <div class="modal-buttons">
+            <button class="modal-btn cancel" onclick="closeDeletePasswordModal()">Отмена</button>
+            <button class="modal-btn confirm" onclick="confirmDeleteWithPassword()">Удалить</button>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно пароля для секретного чата -->
+<div class="modal-overlay" id="secretPasswordModal">
+    <div class="modal-box secret-modal">
+        <div class="lock-big">🔐</div>
+        <h3>Секретный чат</h3>
+        <p>Введите пароль для доступа к секретному чату</p>
+        <input type="password" id="secretPasswordInput" placeholder="•••" maxlength="10" onkeypress="if(event.key === 'Enter') confirmSecretPassword()">
+        <div class="modal-error" id="secretPasswordError"></div>
+        <div class="modal-buttons">
+            <button class="modal-btn cancel" onclick="closeSecretPasswordModal()">Отмена</button>
+            <button class="modal-btn confirm secret" onclick="confirmSecretPassword()">Войти</button>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно: вход для смены паролей -->
+<div class="modal-overlay" id="changePasswordAuthModal">
+    <div class="modal-box">
+        <div class="lock-big">⚙️</div>
+        <h3>Управление паролями</h3>
+        <p>Введите мастер-пароль для доступа</p>
+        <input type="password" id="changePasswordAuthInput" placeholder="••••" maxlength="10" onkeypress="if(event.key === 'Enter') confirmChangePasswordAuth()">
+        <div class="modal-error" id="changePasswordAuthError"></div>
+        <div class="modal-buttons">
+            <button class="modal-btn cancel" onclick="closeChangePasswordAuthModal()">Отмена</button>
+            <button class="modal-btn confirm" style="background: linear-gradient(145deg, #0ea5e9, #0284c7);" onclick="confirmChangePasswordAuth()">Далее</button>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно: изменение паролей -->
+<div class="modal-overlay" id="changePasswordPanelModal">
+    <div class="modal-box change-password-modal">
+        <div class="lock-big">🔑</div>
+        <h3>Изменение паролей</h3>
+        <p>Оставьте поле пустым, чтобы не менять</p>
+
+        <div class="pw-change-section">
+            <label>Пароль удаления сообщений <span class="current-pw" id="currentDeletePwLabel">(текущий: 329126)</span></label>
+            <input type="text" id="newDeletePassword" placeholder="Новый пароль удаления" maxlength="20" autocomplete="off">
+        </div>
+
+        <div class="pw-change-section">
+            <label>Пароль секретного чата <span class="current-pw" id="currentSecretPwLabel">(текущий: 333)</span></label>
+            <input type="text" id="newSecretPassword" placeholder="Новый пароль секретного чата" maxlength="10" autocomplete="off">
+        </div>
+
+        <div class="modal-error" id="changePasswordError"></div>
+        <div class="modal-success" id="changePasswordSuccess"></div>
+
+        <div class="modal-buttons">
+            <button class="modal-btn cancel" onclick="closeChangePasswordPanelModal()">Отмена</button>
+            <button class="modal-btn confirm change-pw" onclick="applyPasswordChanges()">💾 Сохранить</button>
+        </div>
+    </div>
+</div>
+
+<script type="module">
+    // Импорт Firebase SDK 10.8.0
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp, getDocs, writeBatch } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
+
+    // Конфиг Firebase
+    const firebaseConfig = {
+        apiKey: "AIzaSyDwGWAMY3ivKfzpZLQ87kB7tnj9GS3KcV",
+        authDomain: "whatsapp-fc91e.firebaseapp.com",
+        projectId: "whatsapp-fc91e",
+        storageBucket: "whatsapp-fc91e.appspot.com",
+        messagingSenderId: "245791575033",
+        appId: "1:245791575033:web:3255c5f20c3b3bddcf4b28",
+        measurementId: "G-M7YJSTX4EX"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const storage = getStorage(app);
+
+    // ID пользователя
+    let myId = localStorage.getItem('wa_uid') || "User-" + Math.floor(Math.random() * 9000) + Math.floor(Math.random() * 9000);
+    localStorage.setItem('wa_uid', myId);
+    document.getElementById('myIdDisplay').innerText = "Ваш ID: " + myId;
+
+    // Коллекции
+    const messagesRef = collection(db, "messages");
+    const secretMessagesRef = collection(db, "secret_messages");
+
+    // Состояния
+    let isUploading = false;
+    let isSecretChat = false;
+    let currentMessagesRef = messagesRef;
+    let unsubscribeMessages = null;
+
+    // Пароли — из localStorage или по умолчанию
+    const DEFAULT_DELETE_PASSWORD = "329126";
+    const DEFAULT_SECRET_PASSWORD = "333";
+    const MASTER_PASSWORD = "1984";
+
+    let deletePassword = localStorage.getItem('delete_pw') || DEFAULT_DELETE_PASSWORD;
+    let secretPassword = localStorage.getItem('secret_pw') || DEFAULT_SECRET_PASSWORD;
+
+    // Обновить метки текущих паролей
+    function updatePasswordLabels() {
+        const maskedDelete = maskPassword(deletePassword);
+        const maskedSecret = maskPassword(secretPassword);
+        document.getElementById('currentDeletePwLabel').innerText = `(текущий: ${maskedDelete})`;
+        document.getElementById('currentSecretPwLabel').innerText = `(текущий: ${maskedSecret})`;
+    }
+
+    function maskPassword(pw) {
+        if (!pw) return '—';
+        return '•'.repeat(pw.length);
+    }
+
+    updatePasswordLabels();
+
+    // Показать кнопку секретного чата при входе
+    document.body.addEventListener('click', () => {
+        if (document.body.classList.contains('in-chat')) {
+            document.getElementById('secretBtnWrapper').style.display = 'block';
+        }
+    });
+
+    // Функция для подписки на сообщения
+    function subscribeToMessages(msgRef, containerId, isSecret) {
+        if (unsubscribeMessages) {
+            unsubscribeMessages();
+        }
+
+        const q = query(msgRef, orderBy("ts", "asc"));
+        unsubscribeMessages = onSnapshot(q, (snapshot) => {
+            const box = document.getElementById(containerId);
+            if (!box) return;
+            box.innerHTML = "";
+
+            snapshot.forEach((doc) => {
+                const data = doc.data();
+                const isMy = data.sender === myId;
+                const msgDiv = document.createElement('div');
+                msgDiv.className = `msg ${isMy ? 'my' : 'others'}`;
+
+                // Бейдж секретного чата
+                if (isSecret) {
+                    const badge = document.createElement('div');
+                    badge.className = 'secret-badge';
+                    badge.innerHTML = '🔒 Секретный';
+                    msgDiv.appendChild(badge);
+                }
+
+                // Имя отправителя
+                const senderSpan = document.createElement('div');
+                senderSpan.className = 'msg-sender';
+                senderSpan.innerText = data.sender;
+                msgDiv.appendChild(senderSpan);
+
+                // Содержимое
+                if (data.type === 'image') {
+                    const imgContainer = document.createElement('div');
+                    imgContainer.className = 'file-attachment';
+                    const img = document.createElement('img');
+                    img.src = data.url;
+                    img.alt = data.fileName || 'Изображение';
+                    img.style.maxWidth = '100%';
+                    img.style.maxHeight = '200px';
+                    img.style.borderRadius = '8px';
+                    img.style.cursor = 'pointer';
+                    img.onclick = () => window.open(data.url, '_blank');
+                    imgContainer.appendChild(img);
+                    msgDiv.appendChild(imgContainer);
+                    if (data.caption) {
+                        const captionDiv = document.createElement('div');
+                        captionDiv.style.marginTop = '5px';
+                        captionDiv.innerText = data.caption;
+                        msgDiv.appendChild(captionDiv);
+                    }
+                } else if (data.type === 'file') {
+                    const fileDiv = document.createElement('div');
+                    fileDiv.className = 'file-attachment';
+                    const link = document.createElement('a');
+                    link.href = data.url;
+                    link.target = '_blank';
+                    link.download = data.fileName || 'файл';
+                    link.innerText = `📄 ${data.fileName || 'Скачать файл'}`;
+                    fileDiv.appendChild(link);
+                    msgDiv.appendChild(fileDiv);
+                    if (data.caption) {
+                        const captionDiv = document.createElement('div');
+                        captionDiv.style.marginTop = '5px';
+                        captionDiv.innerText = data.caption;
+                        msgDiv.appendChild(captionDiv);
+                    }
+                } else {
+                    const textDiv = document.createElement('div');
+                    textDiv.innerText = data.text || '';
+                    msgDiv.appendChild(textDiv);
+                }
+
+                box.appendChild(msgDiv);
+            });
+
+            box.scrollTop = box.scrollHeight;
+        });
+    }
+
+    // Инициализация общего чата
+    subscribeToMessages(messagesRef, 'messages', false);
+
+    // Отправка сообщения (общий или секретный)
+    window.sendNewMessage = async () => {
+        const input = document.getElementById('msgInput');
+        const text = input.value.trim();
+        if (!text) return;
+
+        try {
+            await addDoc(currentMessagesRef, {
+                sender: myId,
+                text: text,
+                type: 'text',
+                ts: serverTimestamp()
+            });
+            input.value = "";
+        } catch (e) {
+            console.error("Ошибка отправки текста:", e);
+            alert("Ошибка отправки. Проверьте правила Firestore.");
+        }
+    };
+
+    // Загрузка файла
+    async function uploadAndSendFile(file) {
+        if (!file) return;
+        if (isUploading) {
+            alert("Подождите, предыдущий файл еще загружается...");
+            return;
+        }
+
+        const isImage = file.type.startsWith('image/');
+        const fileType = isImage ? 'image' : 'file';
+
+        const timestamp = Date.now();
+        const random = Math.floor(Math.random() * 10000);
+        const ext = file.name.split('.').pop();
+        const safeName = `${timestamp}_${random}_${file.name.replace(/[^a-zA-Z0-9.-]/g, '_')}`;
+        const storagePath = isSecretChat ? `secret_files/${safeName}` : `chat_files/${safeName}`;
+        const storageRef = ref(storage, storagePath);
+
+        isUploading = true;
+        const attachBtn = document.getElementById('attachBtn');
+        const originalBtnText = attachBtn.innerHTML;
+        attachBtn.innerHTML = "⏳";
+        attachBtn.disabled = true;
+
+        try {
+            const snapshot = await uploadBytes(storageRef, file);
+            const downloadURL = await getDownloadURL(snapshot.ref);
+
+            await addDoc(currentMessagesRef, {
+                sender: myId,
+                type: fileType,
+                url: downloadURL,
+                fileName: file.name,
+                fileSize: file.size,
+                mimeType: file.type,
+                caption: null,
+                ts: serverTimestamp()
+            });
+
+            document.getElementById('fileInput').value = '';
+        } catch (error) {
+            console.error("Ошибка загрузки файла:", error);
+            alert("Не удалось загрузить файл.\n" + error.message);
+        } finally {
+            isUploading = false;
+            attachBtn.innerHTML = originalBtnText;
+            attachBtn.disabled = false;
+        }
+    }
+
+    function onFileSelected(event) {
+        const file = event.target.files[0];
+        if (file) {
+            uploadAndSendFile(file);
+        }
+    }
+
+    document.getElementById('attachBtn').addEventListener('click', () => {
+        document.getElementById('fileInput').click();
+    });
+
+    document.getElementById('fileInput').addEventListener('change', onFileSelected);
+
+    // ==================== УДАЛЕНИЕ С ПАРОЛЕМ ====================
+
+    window.openDeletePasswordModal = function() {
+        const modal = document.getElementById('deletePasswordModal');
+        modal.classList.add('active');
+        const input = document.getElementById('deletePasswordInput');
+        input.value = '';
+        document.getElementById('deletePasswordError').innerText = '';
+        setTimeout(() => input.focus(), 100);
+    };
+
+    window.closeDeletePasswordModal = function() {
+        document.getElementById('deletePasswordModal').classList.remove('active');
+    };
+
+    window.confirmDeleteWithPassword = async function() {
+        const input = document.getElementById('deletePasswordInput');
+        const errorDiv = document.getElementById('deletePasswordError');
+        const password = input.value.trim();
+
+        if (password !== deletePassword) {
+            errorDiv.innerText = '❌ Неверный пароль!';
+            input.classList.add('shake');
+            setTimeout(() => input.classList.remove('shake'), 500);
+            input.value = '';
+            input.focus();
+            return;
+        }
+
+        closeDeletePasswordModal();
+        await clearAllMessages();
+    };
+
+    // Функция удаления всех сообщений
+    async function clearAllMessages() {
+        const clearBtn = document.getElementById('clearAllBtn');
+        clearBtn.disabled = true;
+        clearBtn.style.opacity = '0.5';
+
+        try {
+            const snapshot = await getDocs(currentMessagesRef);
+            if (snapshot.empty) {
+                alert("Сообщений нет, очистка не требуется.");
+                return;
+            }
+
+            const batches = [];
+            let batch = writeBatch(db);
+            let count = 0;
+
+            for (const doc of snapshot.docs) {
+                batch.delete(doc.ref);
+                count++;
+                if (count === 500) {
+                    batches.push(batch.commit());
+                    batch = writeBatch(db);
+                    count = 0;
+                }
+            }
+            if (count > 0) {
+                batches.push(batch.commit());
+            }
+
+            await Promise.all(batches);
+            const chatName = isSecretChat ? "Секретный чат" : "Общий чат";
+            alert("✅ Все сообщения в \"" + chatName + "\" удалены!");
+        } catch (error) {
+            console.error("Ошибка при удалении:", error);
+            alert("Не удалось удалить сообщения.\n" + error.message);
+        } finally {
+            clearBtn.disabled = false;
+            clearBtn.style.opacity = '1';
+        }
+    }
+
+    // Кнопка очистки с проверкой пароля
+    document.getElementById('clearAllBtn').addEventListener('click', () => {
+        openDeletePasswordModal();
+    });
+
+    // ==================== СЕКРЕТНЫЙ ЧАТ ====================
+
+    window.openSecretPasswordModal = function() {
+        // Если уже в секретном чате — выйти
+        if (isSecretChat) {
+            exitSecretChat();
+            return;
+        }
+
+        const modal = document.getElementById('secretPasswordModal');
+        modal.classList.add('active');
+        const input = document.getElementById('secretPasswordInput');
+        input.value = '';
+        document.getElementById('secretPasswordError').innerText = '';
+        setTimeout(() => input.focus(), 100);
+    };
+
+    window.closeSecretPasswordModal = function() {
+        document.getElementById('secretPasswordModal').classList.remove('active');
+    };
+
+    window.confirmSecretPassword = function() {
+        const input = document.getElementById('secretPasswordInput');
+        const errorDiv = document.getElementById('secretPasswordError');
+        const password = input.value.trim();
+
+        if (password !== secretPassword) {
+            errorDiv.innerText = '❌ Неверный пароль!';
+            input.classList.add('shake');
+            setTimeout(() => input.classList.remove('shake'), 500);
+            input.value = '';
+            input.focus();
+            return;
+        }
+
+        closeSecretPasswordModal();
+        enterSecretChat();
+    };
+
+    function enterSecretChat() {
+        isSecretChat = true;
+        currentMessagesRef = secretMessagesRef;
+
+        // UI обновления
+        const header = document.getElementById('chatHeader');
+        header.classList.add('secret');
+
+        const title = document.getElementById('chatTitle');
+        title.innerHTML = '🔒 Секретный чат <span class="secret-indicator">(шифрование)</span>';
+
+        const messagesDiv = document.getElementById('messages');
+        messagesDiv.classList.add('secret');
+        messagesDiv.innerHTML = '<div style="text-align:center; opacity:0.5; margin-top:40px; font-size:13px;">🔒 Загрузка секретных сообщений...</div>';
+
+        const inputPanel = document.getElementById('inputPanel');
+        inputPanel.classList.add('secret');
+
+        const banner = document.getElementById('secretBanner');
+        banner.classList.add('active');
+
+        // Кнопка секретного чата меняет иконку
+        const secretBtn = document.getElementById('secretBtn');
+        secretBtn.innerHTML = '<span class="lock-icon">🔓</span>';
+        secretBtn.classList.remove('pulse');
+
+        // Подписаться на секретные сообщения
+        subscribeToMessages(secretMessagesRef, 'messages', true);
+    }
+
+    window.exitSecretChat = function() {
+        isSecretChat = false;
+        currentMessagesRef = messagesRef;
+
+        // UI обновления
+        const header = document.getElementById('chatHeader');
+        header.classList.remove('secret');
+
+        const title = document.getElementById('chatTitle');
+        title.innerHTML = 'Общий чат (файлы и фото)';
+
+        const messagesDiv = document.getElementById('messages');
+        messagesDiv.classList.remove('secret');
+        messagesDiv.innerHTML = '';
+
+        const inputPanel = document.getElementById('inputPanel');
+        inputPanel.classList.remove('secret');
+
+        const banner = document.getElementById('secretBanner');
+        banner.classList.remove('active');
+
+        // Кнопка секретного чата
+        const secretBtn = document.getElementById('secretBtn');
+        secretBtn.innerHTML = '<span class="lock-icon">🔐</span>';
+        secretBtn.classList.add('pulse');
+
+        // Подписаться на обычные сообщения
+        subscribeToMessages(messagesRef, 'messages', false);
+    };
+
+    // ==================== ИЗМЕНЕНИЕ ПАРОЛЕЙ ====================
+
+    window.openChangePasswordAuthModal = function() {
+        const modal = document.getElementById('changePasswordAuthModal');
+        modal.classList.add('active');
+        const input = document.getElementById('changePasswordAuthInput');
+        input.value = '';
+        document.getElementById('changePasswordAuthError').innerText = '';
+        setTimeout(() => input.focus(), 100);
+    };
+
+    window.closeChangePasswordAuthModal = function() {
+        document.getElementById('changePasswordAuthModal').classList.remove('active');
+    };
+
+    window.confirmChangePasswordAuth = function() {
+        const input = document.getElementById('changePasswordAuthInput');
+        const errorDiv = document.getElementById('changePasswordAuthError');
+        const password = input.value.trim();
+
+        if (password !== MASTER_PASSWORD) {
+            errorDiv.innerText = '❌ Неверный мастер-пароль!';
+            input.classList.add('shake');
+            setTimeout(() => input.classList.remove('shake'), 500);
+            input.value = '';
+            input.focus();
+            return;
+        }
+
+        closeChangePasswordAuthModal();
+        openChangePasswordPanelModal();
+    };
+
+    window.openChangePasswordPanelModal = function() {
+        updatePasswordLabels();
+        document.getElementById('newDeletePassword').value = '';
+        document.getElementById('newSecretPassword').value = '';
+        document.getElementById('changePasswordError').innerText = '';
+        document.getElementById('changePasswordSuccess').innerText = '';
+        document.getElementById('changePasswordPanelModal').classList.add('active');
+        setTimeout(() => document.getElementById('newDeletePassword').focus(), 100);
+    };
+
+    window.closeChangePasswordPanelModal = function() {
+        document.getElementById('changePasswordPanelModal').classList.remove('active');
+    };
+
+    window.applyPasswordChanges = function() {
+        const errorDiv = document.getElementById('changePasswordError');
+        const successDiv = document.getElementById('changePasswordSuccess');
+        const newDel = document.getElementById('newDeletePassword').value.trim();
+        const newSec = document.getElementById('newSecretPassword').value.trim();
+
+        errorDiv.innerText = '';
+        successDiv.innerText = '';
+
+        // Валидация: оба пустых — ничего не делать
+        if (!newDel && !newSec) {
+            errorDiv.innerText = '⚠️ Введите хотя бы один новый пароль';
+            return;
+        }
+
+        // Проверка на пустой пароль
+        if (newDel === '' && document.getElementById('newDeletePassword').value !== '') {
+            errorDiv.innerText = '❌ Пароль не может быть пустым';
+            return;
+        }
+        if (newSec === '' && document.getElementById('newSecretPassword').value !== '') {
+            errorDiv.innerText = '❌ Пароль не может быть пустым';
+            return;
+        }
+
+        let changed = [];
+
+        if (newDel) {
+            deletePassword = newDel;
+            localStorage.setItem('delete_pw', newDel);
+            changed.push('удаления');
+        }
+
+        if (newSec) {
+            secretPassword = newSec;
+            localStorage.setItem('secret_pw', newSec);
+            changed.push('секретного чата');
+        }
+
+        updatePasswordLabels();
+        successDiv.innerText = '✅ Пароли обновлены: ' + changed.join(', ');
+
+        // Закрыть через 1.5 секунды
+        setTimeout(() => {
+            closeChangePasswordPanelModal();
+        }, 1500);
+    };
+
+    // Кнопка смены паролей
+    document.getElementById('changePwBtn').addEventListener('click', () => {
+        openChangePasswordAuthModal();
+    });
+
+    // Закрытие модалок по клику на оверлей
+    document.getElementById('deletePasswordModal').addEventListener('click', (e) => {
+        if (e.target === document.getElementById('deletePasswordModal')) {
+            closeDeletePasswordModal();
+        }
+    });
+
+    document.getElementById('secretPasswordModal').addEventListener('click', (e) => {
+        if (e.target === document.getElementById('secretPasswordModal')) {
+            closeSecretPasswordModal();
+        }
+    });
+
+    document.getElementById('changePasswordAuthModal').addEventListener('click', (e) => {
+        if (e.target === document.getElementById('changePasswordAuthModal')) {
+            closeChangePasswordAuthModal();
+        }
+    });
+
+    document.getElementById('changePasswordPanelModal').addEventListener('click', (e) => {
+        if (e.target === document.getElementById('changePasswordPanelModal')) {
+            closeChangePasswordPanelModal();
+        }
+    });
+
+    console.log("Чат готов. Убедитесь, что в Firebase Console:\n" +
+                "- Firestore Rules: allow read, write, delete;\n" +
+                "- Storage Rules: allow read, write;\n" +
+                "Или включен Test mode.\n" +
+                "Мастер-пароль для смены паролей: " + MASTER_PASSWORD);
+</script>
+</body>
+</html>
+
