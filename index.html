@@ -3,36 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>WhatsApp Clone - Файлы и фото</title>
+    <title>WhatsApp Clone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://cdn.jsdelivr.net/npm/fontsource-inter@5.0.16/400.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/fontsource-inter@5.0.16/500.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/fontsource-inter@5.0.16/600.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/fontsource-inter@5.0.16/700.css" rel="stylesheet">
     <style>
         :root {
             --primary: #25D366;
-            --bg: #111b21;
+            --bg: #0b141a;
+            --bg-card: #1a2730;
+            --bg-surface: #111b21;
+            --bg-elevated: #2a3942;
             --chat-bg: #0b141a;
             --my-msg: #005c4b;
             --others-msg: #202c33;
             --text-main: #e9edef;
+            --text-secondary: #8696a0;
+            --text-muted: #667781;
             --accent: #00a884;
-            --danger: #e74c3c;
-            --secret-bg: #1a0a2e;
-            --secret-msg: #4a1d6a;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --blue: #3b82f6;
+            --orange: #f97316;
+            --pink: #ec4899;
+            --purple: #9333ea;
             --secret-accent: #c084fc;
+            --calc-accent: #06b6d4;
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
 
-        * {
-            box-sizing: border-box;
+        body.light-theme {
+            --bg: #eae6df;
+            --bg-card: #ffffff;
+            --bg-surface: #f0f2f5;
+            --bg-elevated: #f8f9fa;
+            --chat-bg: #efeae2;
+            --my-msg: #d9fdd3;
+            --others-msg: #ffffff;
+            --text-main: #111b21;
+            --text-secondary: #667781;
+            --text-muted: #8696a0;
+            --glass-border: rgba(0, 0, 0, 0.08);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
         }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
         body, html {
-            margin: 0;
-            padding: 0;
-            height: 100%;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0; padding: 0; height: 100%;
+            font-family: var(--font);
             overflow: hidden;
             background: var(--bg);
             color: var(--text-main);
         }
 
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 2px; }
+
+        /* APP LAYOUT */
         #app-container {
             display: flex;
             width: 200%;
@@ -40,13 +81,7 @@
             transition: transform 0.3s ease;
         }
 
-        body.in-chat #app-container {
-            transform: translateX(-50%);
-        }
-
-        body.in-secret #app-container {
-            transform: translateX(-50%);
-        }
+        body.in-chat #app-container { transform: translateX(-50%); }
 
         #contact-screen, #chat-screen {
             width: 50%;
@@ -55,43 +90,65 @@
             flex-direction: column;
         }
 
+        /* HEADER */
         .header {
-            padding: 15px;
-            background: #202c33;
+            padding: 10px 14px;
+            background: var(--bg-card);
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 8px;
             flex-shrink: 0;
+            border-bottom: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-sm);
+            min-height: 56px;
+            position: relative;
+            z-index: 10;
         }
 
         .header.secret {
             background: linear-gradient(135deg, #2d1b4e, #1a0a2e);
-            border-bottom: 1px solid var(--secret-accent);
+            border-bottom-color: var(--secret-accent);
         }
 
         .header h3 {
             margin: 0;
-            color: var(--primary);
+            font-size: 18px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), #00e676);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .header.secret h3 {
-            color: var(--secret-accent);
+            background: linear-gradient(135deg, var(--secret-accent), #e879f9);
+            -webkit-background-clip: text;
+            background-clip: text;
         }
 
         .back-btn {
-            background: none;
-            border: none;
-            color: white;
-            font-size: 24px;
+            width: 38px; height: 38px;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--bg-elevated);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-main);
+            font-size: 18px;
             cursor: pointer;
-            display: flex;
-            align-items: center;
-            padding: 0;
+            transition: all 0.15s ease;
+            flex-shrink: 0;
         }
+
+        .back-btn:hover { background: var(--primary); color: white; }
 
         .chat-title {
             flex: 1;
-            font-weight: 500;
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--text-main);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
         .secret-indicator {
@@ -101,465 +158,365 @@
             margin-left: 4px;
         }
 
-        .clear-btn {
-            background: none;
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+            flex-wrap: wrap;
+        }
+
+        /* 3D BUTTONS */
+        .btn-3d {
+            width: 40px;
+            height: 40px;
             border: none;
-            color: var(--danger);
-            font-size: 20px;
+            border-radius: 14px;
+            font-size: 18px;
             cursor: pointer;
-            padding: 6px 10px;
-            border-radius: 20px;
-            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
         }
 
-        .clear-btn:hover {
-            background: rgba(231, 76, 60, 0.2);
+        .btn-3d::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 50%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.2), transparent);
+            border-radius: 14px 14px 0 0;
+            pointer-events: none;
         }
 
+        .btn-3d::after {
+            content: '';
+            position: absolute;
+            bottom: -3px; left: 3px; right: 3px;
+            height: 3px;
+            background: inherit;
+            filter: brightness(0.5);
+            border-radius: 0 0 14px 14px;
+            opacity: 0.5;
+            transition: all 0.15s ease;
+        }
+
+        .btn-3d:hover { transform: translateY(-2px); }
+        .btn-3d:hover::after { bottom: -5px; height: 5px; }
+        .btn-3d:active { transform: translateY(1px); }
+        .btn-3d:active::after { bottom: -1px; height: 1px; }
+
+        .btn-3d.calc-btn {
+            background: linear-gradient(145deg, #06b6d4, #0891b2);
+            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.4), 0 2px 4px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2), inset 0 -2px 0 rgba(0,0,0,0.2);
+        }
+
+        .btn-3d.pricelist-btn {
+            background: linear-gradient(145deg, #f59e0b, #d97706);
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4), 0 2px 4px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2), inset 0 -2px 0 rgba(0,0,0,0.2);
+            width: auto;
+            padding: 0 12px;
+            font-size: 14px;
+            gap: 4px;
+        }
+
+        .btn-3d.debts-btn {
+            background: linear-gradient(145deg, #ec4899, #db2777);
+            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.4), 0 2px 4px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2), inset 0 -2px 0 rgba(0,0,0,0.2);
+            width: auto;
+            padding: 0 10px;
+            font-size: 13px;
+            gap: 4px;
+        }
+
+        .btn-3d.delete-btn {
+            background: linear-gradient(145deg, #ef4444, #dc2626);
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4), 0 2px 4px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2), inset 0 -2px 0 rgba(0,0,0,0.2);
+        }
+
+        .btn-3d.settings-btn {
+            background: linear-gradient(145deg, #3b82f6, #2563eb);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4), 0 2px 4px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2), inset 0 -2px 0 rgba(0,0,0,0.2);
+        }
+
+        /* SEARCH */
+        .search-bar {
+            padding: 8px 14px;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--glass-border);
+            flex-shrink: 0;
+        }
+
+        .search-input-wrapper {
+            display: flex;
+            align-items: center;
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 0 12px;
+            transition: all 0.15s ease;
+        }
+
+        .search-input-wrapper:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.3);
+        }
+
+        .search-input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 10px 8px;
+            color: var(--text-main);
+            font-family: var(--font);
+            font-size: 14px;
+            outline: none;
+        }
+
+        .search-input::placeholder { color: var(--text-muted); }
+
+        .search-clear {
+            background: none; border: none;
+            color: var(--text-muted);
+            font-size: 18px;
+            cursor: pointer;
+            padding: 4px;
+            display: none;
+        }
+
+        .search-clear.visible { display: block; }
+
+        .search-results-count {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-align: center;
+            padding: 4px 0 2px;
+            min-height: 18px;
+        }
+
+        .search-results-count.visible { color: var(--primary); }
+
+        /* PINNED BAR */
+        .pinned-bar {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.1), rgba(147, 51, 234, 0.1));
+            border-bottom: 1px solid rgba(236, 72, 153, 0.2);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .pinned-bar.active { display: flex; }
+
+        .pinned-bar .pin-icon { font-size: 16px; }
+        .pinned-bar .pin-text {
+            flex: 1;
+            font-size: 12px;
+            color: var(--pink);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .pinned-bar .pin-close {
+            background: none; border: none;
+            color: var(--text-muted);
+            font-size: 16px;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        /* MESSAGES */
         #messages {
             flex: 1;
-            padding: 15px;
+            padding: 12px 14px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 4px;
+            scroll-behavior: smooth;
+            /* WhatsApp doodle background */
             background-color: var(--chat-bg);
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/WhatsApp_doodle_pattern.svg/2048px-WhatsApp_doodle_pattern.svg.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        body.light-theme #messages {
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/WhatsApp_doodle_pattern.svg/2048px-WhatsApp_doodle_pattern.svg.png');
         }
 
         #messages.secret {
+            background-image: none;
             background: linear-gradient(180deg, #0d0618, #150a28);
         }
 
         .msg {
             max-width: 80%;
-            padding: 8px 12px;
-            border-radius: 12px;
+            padding: 10px 14px;
+            border-radius: var(--radius-lg);
             font-size: 14px;
-            margin: 2px 0;
+            line-height: 1.5;
             word-wrap: break-word;
+            animation: msgSlideIn 0.3s ease;
+            position: relative;
+        }
+
+        @keyframes msgSlideIn {
+            from { opacity: 0; transform: translateY(12px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         .msg.my {
             align-self: flex-end;
-            background: var(--my-msg);
+            background: linear-gradient(135deg, var(--my-msg), #00695c);
+            border-bottom-right-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
         }
 
         .msg.others {
             align-self: flex-start;
             background: var(--others-msg);
+            border-bottom-left-radius: 4px;
+            box-shadow: var(--shadow-sm);
         }
 
         #messages.secret .msg.my {
-            background: var(--secret-msg);
-            border: 1px solid rgba(192, 132, 252, 0.3);
+            background: linear-gradient(135deg, #4a1d6a, #5b2d8a);
+            border: 1px solid rgba(192, 132, 252, 0.2);
         }
 
         #messages.secret .msg.others {
             background: #2d1b4e;
-            border: 1px solid rgba(192, 132, 252, 0.2);
+            border: 1px solid rgba(192, 132, 252, 0.15);
         }
 
+        .msg.highlighted {
+            animation: msgHighlight 1.5s ease;
+        }
+
+        @keyframes msgHighlight {
+            0%, 100% { box-shadow: none; }
+            50% { box-shadow: 0 0 0 3px var(--primary), 0 0 20px rgba(37, 211, 102, 0.3); }
+        }
+
+        .msg-reply-preview {
+            background: rgba(0, 0, 0, 0.15);
+            border-left: 3px solid var(--accent);
+            padding: 6px 10px;
+            margin-bottom: 6px;
+            border-radius: 0 6px 6px 0;
+            font-size: 12px;
+        }
+
+        .msg-reply-preview .reply-sender { color: var(--accent); font-weight: 600; font-size: 11px; }
+        .msg-reply-preview .reply-text { color: var(--text-secondary); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 250px; }
+
         .msg-sender {
-            font-size: 10px;
-            opacity: 0.6;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--accent);
             margin-bottom: 4px;
         }
 
-        .file-attachment {
-            margin-top: 6px;
+        #messages.secret .msg-sender { color: var(--secret-accent); }
+
+        .msg mark { background: var(--warning); color: #111; padding: 1px 3px; border-radius: 3px; }
+
+        .msg-time {
+            font-size: 10px;
+            opacity: 0.5;
+            text-align: right;
+            margin-top: 4px;
         }
 
-        .file-attachment img {
-            max-width: 100%;
-            max-height: 200px;
+        /* Message actions */
+        .msg-actions {
+            position: absolute;
+            top: -8px;
+            right: 6px;
+            display: none;
+            gap: 4px;
+            z-index: 5;
+        }
+
+        .msg.my:hover .msg-actions { display: flex; }
+
+        .msg-action-btn {
+            width: 28px; height: 28px;
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
             border-radius: 8px;
+            color: var(--text-secondary);
+            font-size: 14px;
             cursor: pointer;
-            transition: transform 0.1s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+            box-shadow: var(--shadow-sm);
         }
 
+        .msg-action-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+        .msg-action-btn.pinned { background: var(--pink); color: white; border-color: var(--pink); }
+
+        /* Reply indicator */
+        .reply-indicator {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 14px;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--glass-border);
+            flex-shrink: 0;
+        }
+
+        .reply-indicator.active { display: flex; }
+
+        .reply-indicator .reply-bar {
+            width: 3px; height: 30px;
+            background: var(--accent);
+            border-radius: 2px;
+            flex-shrink: 0;
+        }
+
+        .reply-indicator .reply-content { flex: 1; overflow: hidden; }
+        .reply-indicator .reply-content .reply-sender { font-size: 12px; color: var(--accent); font-weight: 600; }
+        .reply-indicator .reply-content .reply-text { font-size: 12px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        .reply-indicator .reply-close {
+            background: none; border: none;
+            color: var(--text-muted);
+            font-size: 20px;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .file-attachment { margin-top: 6px; }
+        .file-attachment img { max-width: 100%; max-height: 220px; border-radius: var(--radius-md); cursor: pointer; }
         .file-attachment a {
             color: var(--accent);
             text-decoration: none;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: rgba(0,0,0,0.3);
-            padding: 6px 12px;
-            border-radius: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 8px 14px;
+            border-radius: var(--radius-lg);
             font-size: 13px;
+            font-weight: 500;
+            border: 1px solid rgba(0, 168, 132, 0.2);
         }
 
-        .file-attachment a:hover {
-            background: rgba(0,0,0,0.5);
-        }
+        #messages.secret .file-attachment a { color: var(--secret-accent); }
 
-        #messages.secret .file-attachment a {
-            color: var(--secret-accent);
-        }
-
-        .input-panel {
-            background: #202c33;
-            padding: 10px;
-            display: flex;
-            gap: 8px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .input-panel.secret {
-            background: linear-gradient(135deg, #2d1b4e, #1a0a2e);
-            border-top: 1px solid var(--secret-accent);
-        }
-
-        .input-panel input[type="text"] {
-            flex: 1;
-            border: none;
-            padding: 12px;
-            border-radius: 20px;
-            background: #2a3942;
-            color: white;
-            outline: none;
-            font-size: 14px;
-        }
-
-        .input-panel.secret input[type="text"] {
-            background: #2d1b4e;
-            border: 1px solid rgba(192, 132, 252, 0.3);
-        }
-
-        .input-panel.secret input[type="text"]::placeholder {
-            color: rgba(192, 132, 252, 0.6);
-        }
-
-        .icon-btn {
-            background: none;
-            border: none;
-            color: var(--primary);
-            font-size: 24px;
-            cursor: pointer;
-            padding: 8px;
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.2s;
-        }
-
-        .icon-btn:hover {
-            background: rgba(37, 211, 102, 0.2);
-        }
-
-        .icon-btn.danger {
-            color: var(--danger);
-        }
-
-        .file-input {
-            display: none;
-        }
-
-        .upload-indicator {
-            font-size: 12px;
-            margin-left: 8px;
-            color: var(--accent);
-        }
-
-        /* 3D Secret Chat Button */
-        .secret-btn-wrapper {
-            position: fixed;
-            bottom: 90px;
-            right: 20px;
-            z-index: 100;
-        }
-
-        .secret-btn {
-            width: 64px;
-            height: 64px;
-            border-radius: 50%;
-            border: none;
-            cursor: pointer;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 28px;
-            background: linear-gradient(145deg, #9333ea, #6d28d9);
-            box-shadow:
-                0 8px 24px rgba(147, 51, 234, 0.5),
-                0 4px 12px rgba(0, 0, 0, 0.4),
-                inset 0 2px 4px rgba(255, 255, 255, 0.3),
-                inset 0 -3px 8px rgba(0, 0, 0, 0.3);
-            transition: all 0.2s ease;
-            transform: translateY(0);
-        }
-
-        .secret-btn:hover {
-            transform: translateY(-3px);
-            box-shadow:
-                0 12px 32px rgba(147, 51, 234, 0.6),
-                0 6px 16px rgba(0, 0, 0, 0.4),
-                inset 0 2px 4px rgba(255, 255, 255, 0.3),
-                inset 0 -3px 8px rgba(0, 0, 0, 0.3);
-        }
-
-        .secret-btn:active {
-            transform: translateY(2px) scale(0.95);
-            box-shadow:
-                0 2px 8px rgba(147, 51, 234, 0.4),
-                0 1px 4px rgba(0, 0, 0, 0.4),
-                inset 0 3px 8px rgba(0, 0, 0, 0.4),
-                inset 0 -1px 2px rgba(255, 255, 255, 0.1);
-        }
-
-        .secret-btn .lock-icon {
-            filter: drop-shadow(0 1px 2px rgba(0,0,0,0.5));
-            transition: transform 0.3s ease;
-        }
-
-        .secret-btn:hover .lock-icon {
-            transform: rotate(-10deg) scale(1.1);
-        }
-
-        .secret-btn.pulse {
-            animation: pulseGlow 2s infinite;
-        }
-
-        @keyframes pulseGlow {
-            0%, 100% {
-                box-shadow:
-                    0 8px 24px rgba(147, 51, 234, 0.5),
-                    0 4px 12px rgba(0, 0, 0, 0.4),
-                    inset 0 2px 4px rgba(255, 255, 255, 0.3),
-                    inset 0 -3px 8px rgba(0, 0, 0, 0.3);
-            }
-            50% {
-                box-shadow:
-                    0 8px 32px rgba(147, 51, 234, 0.8),
-                    0 4px 16px rgba(192, 132, 252, 0.4),
-                    0 0 0 4px rgba(147, 51, 234, 0.2),
-                    inset 0 2px 4px rgba(255, 255, 255, 0.3),
-                    inset 0 -3px 8px rgba(0, 0, 0, 0.3);
-            }
-        }
-
-        /* Password Modal */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(4px);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .modal-overlay.active {
-            display: flex;
-        }
-
-        .modal-box {
-            background: #202c33;
-            border-radius: 16px;
-            padding: 28px;
-            width: 90%;
-            max-width: 360px;
-            text-align: center;
-            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
-            animation: modalIn 0.3s ease;
-        }
-
-        .modal-box.secret-modal {
-            background: linear-gradient(145deg, #2d1b4e, #1a0a2e);
-            border: 1px solid rgba(192, 132, 252, 0.3);
-        }
-
-        .modal-box.change-password-modal {
-            background: linear-gradient(145deg, #1e293b, #0f172a);
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            max-width: 400px;
-        }
-
-        @keyframes modalIn {
-            from {
-                opacity: 0;
-                transform: scale(0.85) translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1) translateY(0);
-            }
-        }
-
-        .modal-box h3 {
-            margin: 0 0 8px 0;
-            font-size: 18px;
-        }
-
-        .modal-box.secret-modal h3 {
-            color: var(--secret-accent);
-        }
-
-        .modal-box.change-password-modal h3 {
-            color: #38bdf8;
-        }
-
-        .modal-box p {
-            margin: 0 0 20px 0;
-            font-size: 13px;
-            opacity: 0.7;
-        }
-
-        .modal-box .lock-big {
-            font-size: 48px;
-            margin-bottom: 12px;
-        }
-
-        .modal-box input[type="password"],
-        .modal-box input[type="text"] {
-            width: 100%;
-            padding: 14px;
-            border-radius: 12px;
-            border: 2px solid #374248;
-            background: #111b21;
-            color: white;
-            font-size: 20px;
-            text-align: center;
-            letter-spacing: 8px;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-
-        .modal-box input[type="text"] {
-            letter-spacing: 2px;
-            font-size: 16px;
-            text-align: left;
-        }
-
-        .modal-box.secret-modal input[type="password"] {
-            border-color: rgba(192, 132, 252, 0.3);
-            background: #0d0618;
-        }
-
-        .modal-box.change-password-modal input[type="password"],
-        .modal-box.change-password-modal input[type="text"] {
-            border-color: rgba(56, 189, 248, 0.3);
-            background: #1e293b;
-        }
-
-        .modal-box input[type="password"]:focus,
-        .modal-box input[type="text"]:focus {
-            border-color: var(--primary);
-        }
-
-        .modal-box.secret-modal input[type="password"]:focus {
-            border-color: var(--secret-accent);
-        }
-
-        .modal-box.change-password-modal input[type="password"]:focus,
-        .modal-box.change-password-modal input[type="text"]:focus {
-            border-color: #38bdf8;
-        }
-
-        .modal-box input[type="password"].shake {
-            animation: shake 0.5s ease;
-        }
-
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            20% { transform: translateX(-10px); }
-            40% { transform: translateX(10px); }
-            60% { transform: translateX(-10px); }
-            80% { transform: translateX(10px); }
-        }
-
-        .modal-error {
-            color: var(--danger);
-            font-size: 12px;
-            margin-top: 8px;
-            min-height: 18px;
-        }
-
-        .modal-success {
-            color: var(--primary);
-            font-size: 12px;
-            margin-top: 8px;
-            min-height: 18px;
-        }
-
-        .modal-buttons {
-            display: flex;
-            gap: 10px;
-            margin-top: 20px;
-        }
-
-        .modal-btn {
-            flex: 1;
-            padding: 12px;
-            border: none;
-            border-radius: 12px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .modal-btn.cancel {
-            background: #374248;
-            color: white;
-        }
-
-        .modal-btn.cancel:hover {
-            background: #4a5a62;
-        }
-
-        .modal-btn.confirm {
-            background: var(--danger);
-            color: white;
-        }
-
-        .modal-btn.confirm:hover {
-            background: #c0392b;
-        }
-
-        .modal-btn.confirm.secret {
-            background: linear-gradient(145deg, #9333ea, #6d28d9);
-            color: white;
-        }
-
-        .modal-btn.confirm.secret:hover {
-            background: linear-gradient(145deg, #a855f7, #7c3aed);
-        }
-
-        .modal-btn.confirm.change-pw {
-            background: linear-gradient(145deg, #0ea5e9, #0284c7);
-            color: white;
-        }
-
-        .modal-btn.confirm.change-pw:hover {
-            background: linear-gradient(145deg, #38bdf8, #0ea5e9);
-        }
-
-        /* Secret chat notification banner */
-        .secret-banner {
-            background: linear-gradient(90deg, #9333ea, #6d28d9);
-            color: white;
-            text-align: center;
-            padding: 6px;
-            font-size: 11px;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-
-        .secret-banner.active {
-            display: flex;
-        }
-
-        /* Secret badge in messages */
         .secret-badge {
             display: inline-flex;
             align-items: center;
@@ -567,42 +524,453 @@
             font-size: 10px;
             color: var(--secret-accent);
             background: rgba(147, 51, 234, 0.15);
-            padding: 2px 6px;
-            border-radius: 8px;
-            margin-bottom: 4px;
+            padding: 3px 8px;
+            border-radius: var(--radius-sm);
+            margin-bottom: 5px;
+            font-weight: 600;
         }
 
-        /* Кнопка смены паролей */
-        .change-pw-btn {
-            background: none;
-            border: none;
-            color: #38bdf8;
-            font-size: 16px;
-            cursor: pointer;
-            padding: 6px 12px;
-            border-radius: 20px;
-            transition: background 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            margin-left: 4px;
-        }
-
-        .change-pw-btn:hover {
-            background: rgba(56, 189, 248, 0.15);
-        }
-
-        /* Группа кнопок управления */
-        .control-buttons {
+        /* INPUT PANEL */
+        .input-panel {
+            background: var(--bg-card);
+            padding: 8px 10px;
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 6px;
+            border-top: 1px solid var(--glass-border);
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            flex-shrink: 0;
+            position: relative;
+            z-index: 20;
         }
 
-        /* Секция паролей в модалке */
+        .input-panel.secret {
+            background: linear-gradient(135deg, #2d1b4e, #1a0a2e);
+            border-top-color: rgba(192, 132, 252, 0.2);
+        }
+
+        .input-panel input[type="text"] {
+            flex: 1;
+            border: 1px solid var(--glass-border);
+            padding: 10px 14px;
+            border-radius: 24px;
+            background: var(--bg-elevated);
+            color: var(--text-main);
+            outline: none;
+            font-size: 14px;
+            font-family: var(--font);
+            min-width: 0;
+        }
+
+        .input-panel input[type="text"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.3);
+        }
+
+        .input-panel.secret input[type="text"] {
+            background: #2d1b4e;
+            border-color: rgba(192, 132, 252, 0.3);
+        }
+
+        .input-panel.secret input[type="text"]::placeholder { color: rgba(192, 132, 252, 0.5); }
+
+        .icon-btn {
+            width: 40px; height: 40px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-main);
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+            flex-shrink: 0;
+        }
+
+        .icon-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
+
+        .send-btn {
+            width: 44px; height: 44px;
+            background: linear-gradient(145deg, var(--primary), #128C7E);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4), 0 2px 4px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2), inset 0 -2px 0 rgba(0,0,0,0.2);
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .send-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 50%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.2), transparent);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .send-btn:hover { transform: translateY(-2px) scale(1.05); }
+        .send-btn:active { transform: translateY(1px) scale(0.95); }
+
+        .send-btn.secret-send {
+            background: linear-gradient(145deg, #9333ea, #6d28d9);
+            box-shadow: 0 4px 12px rgba(147, 51, 234, 0.4), 0 2px 4px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2), inset 0 -2px 0 rgba(0,0,0,0.2);
+        }
+
+        /* EMOJI PANEL */
+        .emoji-panel {
+            display: none;
+            position: absolute;
+            bottom: 100%;
+            left: 0;
+            right: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            z-index: 50;
+            box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
+            max-height: 50vh;
+            overflow: hidden;
+            flex-direction: column;
+        }
+
+        .emoji-panel.active { display: flex; }
+
+        .emoji-panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--glass-border);
+            flex-shrink: 0;
+        }
+
+        .emoji-panel-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .emoji-close-btn {
+            width: 32px; height: 32px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            color: var(--text-muted);
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+        }
+
+        .emoji-close-btn:hover { background: var(--danger); color: white; border-color: var(--danger); }
+
+        .emoji-categories {
+            display: flex;
+            gap: 2px;
+            padding: 6px 10px;
+            overflow-x: auto;
+            flex-shrink: 0;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .emoji-cat-btn {
+            padding: 6px 10px;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            flex-shrink: 0;
+        }
+
+        .emoji-cat-btn:hover, .emoji-cat-btn.active {
+            background: var(--bg-elevated);
+            border-color: var(--glass-border);
+        }
+
+        .emoji-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 2px;
+            overflow-y: auto;
+            padding: 8px;
+            flex: 1;
+            min-height: 200px;
+        }
+
+        .emoji-item {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.1s ease;
+        }
+
+        .emoji-item:hover { background: var(--bg-elevated); transform: scale(1.25); }
+
+        /* SECRET BUTTON 3D */
+        .secret-btn-wrapper {
+            position: fixed;
+            bottom: 80px;
+            right: 16px;
+            z-index: 100;
+        }
+
+        .secret-btn {
+            width: 56px; height: 56px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            background: linear-gradient(145deg, #9333ea, #6d28d9, #5b21b6);
+            box-shadow: 0 8px 24px rgba(147, 51, 234, 0.5), 0 4px 12px rgba(0,0,0,0.4), inset 0 2px 4px rgba(255,255,255,0.25), inset 0 -3px 8px rgba(0,0,0,0.3);
+            transition: all 0.15s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .secret-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 45%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.2), transparent);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .secret-btn:hover { transform: translateY(-3px); }
+        .secret-btn:active { transform: translateY(2px) scale(0.95); }
+
+        .secret-btn.pulse { animation: pulseGlow 2s infinite; }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 8px 24px rgba(147, 51, 234, 0.5), 0 4px 12px rgba(0,0,0,0.4), inset 0 2px 4px rgba(255,255,255,0.25), inset 0 -3px 8px rgba(0,0,0,0.3); }
+            50% { box-shadow: 0 8px 32px rgba(147, 51, 234, 0.8), 0 4px 16px rgba(192, 132, 252, 0.4), 0 0 0 4px rgba(147, 51, 234, 0.15), inset 0 2px 4px rgba(255,255,255,0.25), inset 0 -3px 8px rgba(0,0,0,0.3); }
+        }
+
+        .secret-banner {
+            background: linear-gradient(90deg, #9333ea, #6d28d9, #9333ea);
+            background-size: 200% 100%;
+            animation: gradientShift 3s ease infinite;
+            color: white;
+            text-align: center;
+            padding: 7px;
+            font-size: 11px;
+            font-weight: 600;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            letter-spacing: 0.5px;
+            flex-shrink: 0;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .secret-banner.active { display: flex; }
+
+        /* MODALS */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal-box {
+            background: var(--bg-card);
+            border-radius: var(--radius-xl);
+            padding: 28px;
+            width: 90%;
+            max-width: 360px;
+            text-align: center;
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+            animation: modalIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 1px solid var(--glass-border);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-box.secret-modal {
+            background: linear-gradient(145deg, #2d1b4e, #1a0a2e);
+            border: 1px solid rgba(192, 132, 252, 0.3);
+        }
+
+        .modal-box.change-pw-modal {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            max-width: 400px;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.8) translateY(30px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-box h3 {
+            margin: 0 0 6px 0;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .modal-box.secret-modal h3 {
+            background: linear-gradient(135deg, var(--secret-accent), #e879f9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal-box.change-pw-modal h3 {
+            background: linear-gradient(135deg, #38bdf8, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal-box p {
+            margin: 0 0 18px 0;
+            font-size: 13px;
+            opacity: 0.6;
+            line-height: 1.5;
+        }
+
+        .modal-box .lock-big {
+            font-size: 44px;
+            margin-bottom: 14px;
+        }
+
+        .modal-box input[type="password"],
+        .modal-box input[type="text"],
+        .modal-box input[type="number"] {
+            width: 100%;
+            padding: 13px 14px;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--bg-elevated);
+            background: var(--bg);
+            color: var(--text-main);
+            font-size: 20px;
+            text-align: center;
+            letter-spacing: 8px;
+            outline: none;
+            transition: all 0.15s ease;
+            font-family: var(--font);
+        }
+
+        .modal-box input[type="text"]:not([placeholder*="пароль"]):not([placeholder*="Пароль"]) {
+            letter-spacing: 1px;
+            font-size: 15px;
+            text-align: left;
+        }
+
+        .modal-box.secret-modal input[type="password"] {
+            border-color: rgba(192, 132, 252, 0.2);
+            background: #0d0618;
+        }
+
+        .modal-box.change-pw-modal input[type="password"],
+        .modal-box.change-pw-modal input[type="text"] {
+            border-color: rgba(56, 189, 248, 0.2);
+            background: #1e293b;
+        }
+
+        .modal-box input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.3); }
+        .modal-box.secret-modal input:focus { border-color: var(--secret-accent); box-shadow: 0 0 0 3px rgba(192, 132, 252, 0.2); }
+        .modal-box.change-pw-modal input:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2); }
+
+        .modal-box input.shake { animation: shake 0.5s ease; }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(6px); }
+        }
+
+        .modal-error { color: var(--danger); font-size: 12px; margin-top: 8px; min-height: 18px; font-weight: 500; }
+        .modal-success { color: var(--primary); font-size: 12px; margin-top: 8px; min-height: 18px; font-weight: 600; }
+
+        .modal-buttons { display: flex; gap: 10px; margin-top: 22px; }
+
+        .modal-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: var(--font);
+        }
+
+        .modal-btn.cancel { background: var(--bg-elevated); color: var(--text-main); }
+        .modal-btn.cancel:hover { background: var(--bg-card); }
+
+        .modal-btn.confirm {
+            background: linear-gradient(145deg, #ef4444, #dc2626);
+            color: white;
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4), 0 2px 4px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2), inset 0 -2px 0 rgba(0,0,0,0.2);
+        }
+
+        .modal-btn.confirm:hover { transform: translateY(-1px); }
+
+        .modal-btn.confirm.secret {
+            background: linear-gradient(145deg, #9333ea, #6d28d9);
+            box-shadow: 0 4px 12px rgba(147, 51, 234, 0.4), 0 2px 4px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2), inset 0 -2px 0 rgba(0,0,0,0.2);
+        }
+
+        .modal-btn.confirm.change-pw {
+            background: linear-gradient(145deg, #0ea5e9, #0284c7);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4), 0 2px 4px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2), inset 0 -2px 0 rgba(0,0,0,0.2);
+        }
+
+        .modal-btn.confirm.auth {
+            background: linear-gradient(145deg, #0ea5e9, #0284c7);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4), 0 2px 4px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2), inset 0 -2px 0 rgba(0,0,0,0.2);
+        }
+
+        .modal-btn.confirm.calc-confirm {
+            background: linear-gradient(145deg, #06b6d4, #0891b2);
+            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.4), 0 2px 4px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2), inset 0 -2px 0 rgba(0,0,0,0.2);
+        }
+
         .pw-change-section {
-            margin-top: 16px;
-            padding-top: 16px;
+            margin-top: 14px;
+            padding-top: 14px;
             border-top: 1px solid rgba(56, 189, 248, 0.15);
         }
 
@@ -610,181 +978,967 @@
             display: block;
             text-align: left;
             font-size: 12px;
-            color: #94a3b8;
+            color: var(--text-secondary);
             margin-bottom: 6px;
             margin-top: 12px;
+            font-weight: 500;
         }
 
-        .pw-change-section label:first-child {
-            margin-top: 0;
+        .pw-change-section label:first-child { margin-top: 0; }
+        .pw-change-section label .current-pw { color: var(--text-muted); font-size: 11px; margin-left: 6px; }
+
+        /* CONTACT SCREEN */
+        .contact-welcome {
+            padding: 30px;
+            text-align: center;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
         }
 
-        .pw-change-section label .current-pw {
-            color: #64748b;
+        .contact-welcome .welcome-icon { font-size: 64px; margin-bottom: 8px; }
+
+        .contact-welcome h2 {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+            background: linear-gradient(135deg, var(--primary), #00e676);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .contact-welcome p { margin: 0; color: var(--text-secondary); font-size: 14px; }
+
+        .enter-chat-btn {
+            padding: 14px 32px;
+            background: linear-gradient(145deg, var(--primary), #128C7E);
+            border: none;
+            border-radius: var(--radius-xl);
+            cursor: pointer;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            font-family: var(--font);
+            margin-top: 12px;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4), 0 3px 6px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2), inset 0 -2px 0 rgba(0,0,0,0.2);
+            transition: all 0.15s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .enter-chat-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 50%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.2), transparent);
+            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+            pointer-events: none;
+        }
+
+        .enter-chat-btn:hover { transform: translateY(-2px) scale(1.03); }
+        .enter-chat-btn:active { transform: translateY(1px) scale(0.98); }
+
+        .my-id-display {
+            margin-top: 24px;
             font-size: 11px;
-            margin-left: 6px;
+            opacity: 0.5;
+            word-break: break-all;
+            padding: 8px 16px;
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--glass-border);
         }
+
+        /* MSG COUNT BADGE */
+        .msg-count-badge {
+            position: fixed;
+            bottom: 80px;
+            left: 16px;
+            background: linear-gradient(145deg, var(--primary), #128C7E);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 20px;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+            display: none;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .msg-count-badge.active { display: flex; }
+
+        /* TOAST */
+        .toast {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 10px 18px;
+            font-size: 13px;
+            font-weight: 600;
+            z-index: 2000;
+            box-shadow: var(--shadow-lg);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            white-space: nowrap;
+        }
+
+        .toast.show { transform: translateX(-50%) translateY(0); }
+        .toast.success { border-color: rgba(37, 211, 102, 0.3); color: var(--primary); }
+        .toast.error { border-color: rgba(255, 107, 107, 0.3); color: var(--danger); }
+        .toast.info { border-color: rgba(59, 130, 246, 0.3); color: var(--blue); }
+
+        /* ===== CALCULATOR ===== */
+        #calcScreen {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(180deg, #1a1a2e, #16213e);
+            z-index: 500;
+            flex-direction: column;
+        }
+
+        #calcScreen.active { display: flex; }
+
+        .calc-header {
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0,0,0,0.3);
+            border-bottom: 1px solid rgba(6, 182, 212, 0.2);
+            flex-shrink: 0;
+        }
+
+        .calc-header h3 {
+            flex: 1;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--calc-accent);
+        }
+
+        .calc-back-btn {
+            width: 38px; height: 38px;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 12px;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .calc-back-btn:hover { background: var(--calc-accent); }
+
+        .calc-display {
+            padding: 20px;
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .calc-expression {
+            font-size: 16px;
+            color: rgba(255,255,255,0.5);
+            min-height: 24px;
+            margin-bottom: 8px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .calc-result {
+            font-size: 48px;
+            font-weight: 700;
+            color: white;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .calc-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            padding: 16px;
+            flex: 1;
+            max-width: 400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .calc-key {
+            border: none;
+            border-radius: 16px;
+            font-size: 22px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.12s ease;
+            font-family: var(--font);
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1;
+            max-height: 70px;
+        }
+
+        .calc-key::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 45%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.15), transparent);
+            border-radius: 16px 16px 0 0;
+            pointer-events: none;
+        }
+
+        .calc-key.num {
+            background: linear-gradient(145deg, #334155, #1e293b);
+            color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+
+        .calc-key.op {
+            background: linear-gradient(145deg, #0891b2, #0e7490);
+            color: white;
+            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3), inset 0 1px 0 rgba(255,255,255,0.15);
+        }
+
+        .calc-key.func {
+            background: linear-gradient(145deg, #475569, #334155);
+            color: #94a3b8;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+
+        .calc-key.equals {
+            background: linear-gradient(145deg, #06b6d4, #0891b2, #0e7490);
+            color: white;
+            box-shadow: 0 4px 16px rgba(6, 182, 212, 0.5), inset 0 1px 0 rgba(255,255,255,0.2);
+        }
+
+        .calc-key.zero {
+            grid-column: span 2;
+            aspect-ratio: auto;
+        }
+
+        .calc-key:hover { transform: translateY(-2px); }
+        .calc-key:active { transform: translateY(1px) scale(0.97); }
+
+        /* ===== PRICE LIST ===== */
+        #priceScreen {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(180deg, #1a1a2e, #0f172a);
+            z-index: 500;
+            flex-direction: column;
+        }
+
+        #priceScreen.active { display: flex; }
+
+        .price-header {
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(245, 158, 11, 0.1);
+            border-bottom: 1px solid rgba(245, 158, 11, 0.2);
+            flex-shrink: 0;
+        }
+
+        .price-header h3 {
+            flex: 1;
+            font-size: 15px;
+            font-weight: 700;
+            color: #f59e0b;
+        }
+
+        .price-back-btn {
+            width: 38px; height: 38px;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 12px;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .price-back-btn:hover { background: #f59e0b; }
+
+        .price-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+        }
+
+        .price-category {
+            margin-bottom: 20px;
+        }
+
+        .price-category-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #f59e0b;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid rgba(245, 158, 11, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .price-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: var(--radius-md);
+            margin-bottom: 6px;
+            transition: all 0.15s ease;
+        }
+
+        .price-item:hover { background: rgba(255,255,255,0.08); }
+
+        .price-item-name {
+            font-size: 13px;
+            color: var(--text-main);
+            flex: 1;
+        }
+
+        .price-item-unit {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-right: 12px;
+        }
+
+        .price-item-value {
+            font-size: 15px;
+            font-weight: 700;
+            color: #f59e0b;
+            min-width: 80px;
+            text-align: right;
+        }
+
+        .price-admin-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px;
+            margin-top: 16px;
+            background: linear-gradient(145deg, #f59e0b, #d97706);
+            border: none;
+            border-radius: var(--radius-lg);
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: var(--font);
+            box-shadow: 0 4px 16px rgba(245, 158, 11, 0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+            transition: all 0.15s ease;
+            width: 100%;
+        }
+
+        .price-admin-btn:hover { transform: translateY(-2px); }
+
+        /* Price Edit Modal */
+        .price-edit-list {
+            max-height: 60vh;
+            overflow-y: auto;
+            margin-bottom: 16px;
+        }
+
+        .price-edit-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px;
+            background: rgba(255,255,255,0.04);
+            border-radius: var(--radius-md);
+            margin-bottom: 6px;
+        }
+
+        .price-edit-item label {
+            flex: 1;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .price-edit-item input {
+            width: 100px;
+            padding: 6px 8px;
+            border-radius: 8px;
+            border: 1px solid var(--glass-border);
+            background: var(--bg);
+            color: var(--text-main);
+            font-size: 14px;
+            text-align: right;
+            font-family: var(--font);
+            outline: none;
+        }
+
+        .price-edit-item input:focus {
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2);
+        }
+
+        /* ===== DEBTS SCREEN ===== */
+        #debtsScreen {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(180deg, #1a0a2e, #0f172a);
+            z-index: 500;
+            flex-direction: column;
+        }
+
+        #debtsScreen.active { display: flex; }
+
+        .debts-header {
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(236, 72, 153, 0.1);
+            border-bottom: 1px solid rgba(236, 72, 153, 0.2);
+            flex-shrink: 0;
+        }
+
+        .debts-header h3 {
+            flex: 1;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--pink);
+        }
+
+        .debts-back-btn {
+            width: 38px; height: 38px;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 12px;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .debts-back-btn:hover { background: var(--pink); }
+
+        .debts-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+        }
+
+        .debts-summary {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .debts-total-card {
+            padding: 16px;
+            border-radius: var(--radius-lg);
+            text-align: center;
+        }
+
+        .debts-total-card.owes-me {
+            background: linear-gradient(145deg, rgba(34, 197, 94, 0.15), rgba(34, 197, 94, 0.05));
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+
+        .debts-total-card.i-owe {
+            background: linear-gradient(145deg, rgba(239, 68, 68, 0.15), rgba(239, 68, 68, 0.05));
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .debts-total-card .label {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .debts-total-card.owes-me .label { color: #22c55e; }
+        .debts-total-card.i-owe .label { color: #ef4444; }
+
+        .debts-total-card .amount {
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .debts-total-card.owes-me .amount { color: #22c55e; }
+        .debts-total-card.i-owe .amount { color: #ef4444; }
+
+        .debts-total-card .currency {
+            font-size: 14px;
+            font-weight: 600;
+            opacity: 0.7;
+        }
+
+        .debts-section {
+            margin-bottom: 20px;
+        }
+
+        .debts-section-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .debts-section-title.green { color: #22c55e; }
+        .debts-section-title.red { color: #ef4444; }
+
+        .debt-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 14px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: var(--radius-md);
+            margin-bottom: 6px;
+            transition: all 0.15s ease;
+        }
+
+        .debt-item:hover { background: rgba(255,255,255,0.08); }
+
+        .debt-info { flex: 1; }
+        .debt-name { font-size: 14px; font-weight: 600; color: var(--text-main); }
+        .debt-desc { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+        .debt-amount { font-size: 16px; font-weight: 700; margin-right: 8px; }
+        .debt-amount.green { color: #22c55e; }
+        .debt-amount.red { color: #ef4444; }
+
+        .debt-delete-btn {
+            width: 30px; height: 30px;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 8px;
+            color: #ef4444;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+        }
+
+        .debt-delete-btn:hover { background: #ef4444; color: white; }
+
+        .add-debt-form {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .add-debt-form h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--pink);
+            margin: 0 0 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .form-row input, .form-row select {
+            flex: 1;
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(0,0,0,0.2);
+            color: var(--text-main);
+            font-size: 13px;
+            font-family: var(--font);
+            outline: none;
+        }
+
+        .form-row input:focus, .form-row select:focus {
+            border-color: var(--pink);
+            box-shadow: 0 0 0 2px rgba(236, 72, 153, 0.2);
+        }
+
+        .form-row select {
+            cursor: pointer;
+        }
+
+        .form-row select option {
+            background: var(--bg-card);
+        }
+
+        .add-debt-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(145deg, #ec4899, #db2777);
+            border: none;
+            border-radius: var(--radius-md);
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: var(--font);
+            box-shadow: 0 4px 16px rgba(236, 72, 153, 0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+            transition: all 0.15s ease;
+        }
+
+        .add-debt-btn:hover { transform: translateY(-2px); }
+
+        .debts-admin-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px;
+            margin-top: 16px;
+            background: linear-gradient(145deg, #ec4899, #db2777);
+            border: none;
+            border-radius: var(--radius-lg);
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: var(--font);
+            box-shadow: 0 4px 16px rgba(236, 72, 153, 0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+            transition: all 0.15s ease;
+            width: 100%;
+        }
+
+        .debts-admin-btn:hover { transform: translateY(-2px); }
+
+        /* ===== DEBTS PASSWORD MODAL ===== */
+        .modal-box.debts-modal {
+            background: linear-gradient(145deg, #2d0a2e, #1a0a1e);
+            border: 1px solid rgba(236, 72, 153, 0.3);
+        }
+
+        .modal-box.debts-modal h3 {
+            background: linear-gradient(135deg, var(--pink), #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal-box.debts-modal input[type="password"] {
+            border-color: rgba(236, 72, 153, 0.2);
+            background: #1a0a2e;
+        }
+
+        .modal-box.debts-modal input:focus {
+            border-color: var(--pink);
+            box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2);
+        }
+
+        .modal-btn.confirm.debts {
+            background: linear-gradient(145deg, #ec4899, #db2777);
+            box-shadow: 0 4px 12px rgba(236, 72, 153, 0.4), 0 2px 4px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2), inset 0 -2px 0 rgba(0,0,0,0.2);
+        }
+
+        /* File input */
+        .file-input { display: none; }
 
         @media (min-width: 768px) {
-            #app-container {
-                width: 100%;
-                transform: none !important;
-            }
-            #contact-screen {
-                width: 30%;
-            }
-            #chat-screen {
-                width: 70%;
-            }
-            .back-btn {
-                display: none;
-            }
+            #app-container { width: 100%; transform: none !important; }
+            #contact-screen { width: 32%; }
+            #chat-screen { width: 68%; }
+            .back-btn { display: none; }
+            .calc-buttons { max-width: 500px; }
         }
 
         @media (max-width: 767px) {
-            .clear-btn span,
-            .change-pw-btn span {
-                display: none;
+            .emoji-grid { grid-template-columns: repeat(7, 1fr); }
+            .header-actions { gap: 4px; }
+            .btn-3d.pricelist-btn, .btn-3d.debts-btn {
+                width: 36px;
+                height: 36px;
+                padding: 0;
+                font-size: 16px;
+                border-radius: 10px;
             }
-            .clear-btn,
-            .change-pw-btn {
-                font-size: 20px;
-            }
+            .btn-3d.pricelist-btn span, .btn-3d.debts-btn span { display: none; }
         }
     </style>
 </head>
 <body>
 
 <div id="app-container">
-    <!-- Экран контактов (список чатов) -->
     <div id="contact-screen">
         <div class="header">
-            <h3>WhatsApp</h3>
-            <div style="flex:1"></div>
+            <h3>💬 WhatsApp</h3>
         </div>
-        <div style="padding: 20px; text-align: center; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+        <div class="contact-welcome">
+            <div class="welcome-icon">💬</div>
+            <h2>Добро пожаловать</h2>
             <p>Общий чат с файлами и фото</p>
-            <button onclick="document.body.classList.add('in-chat')" style="padding: 12px 24px; background: var(--primary); border: none; border-radius: 30px; cursor: pointer; color: white; font-weight: bold; margin-top: 20px;">
-                Войти в чат
-            </button>
-            <div id="myIdDisplay" style="margin-top: 30px; font-size: 12px; opacity: 0.6; word-break: break-word;"></div>
+            <button class="enter-chat-btn" id="enterChatBtn">🚀 Войти в чат</button>
+            <div class="my-id-display" id="myIdDisplay"></div>
         </div>
     </div>
 
-    <!-- Экран чата -->
     <div id="chat-screen">
-        <div class="secret-banner" id="secretBanner">
-            🔒 Секретный чат — сообщения не видны в общем чате
-        </div>
+        <div class="secret-banner" id="secretBanner">🔒 Секретный чат — сообщения шифруются</div>
+
         <div class="header" id="chatHeader">
-            <button class="back-btn" onclick="document.body.classList.remove('in-chat'); document.body.classList.remove('in-secret'); exitSecretChat();">❮</button>
-            <span class="chat-title" id="chatTitle">Общий чат (файлы и фото)</span>
-            <div class="control-buttons" id="controlButtons">
-                <button class="clear-btn" id="clearAllBtn" title="Очистить все сообщения">
-                    🗑️ <span>Очистить всё</span>
-                </button>
-                <button class="change-pw-btn" id="changePwBtn" title="Изменить пароли">
-                    ⚙️ <span>Пароли</span>
-                </button>
+            <button class="back-btn" id="backBtn">❮</button>
+            <span class="chat-title" id="chatTitle">Общий чат</span>
+            <div class="header-actions" id="headerActions"></div>
+        </div>
+
+        <div class="search-bar">
+            <div class="search-input-wrapper">
+                <span style="font-size:16px; color:var(--text-muted); margin-right:6px;">🔍</span>
+                <input type="text" class="search-input" id="searchInput" placeholder="Поиск по сообщениям...">
+                <button class="search-clear" id="searchClear">✕</button>
             </div>
+            <div class="search-results-count" id="searchResults"></div>
         </div>
+
+        <div class="pinned-bar" id="pinnedBar">
+            <span class="pin-icon">📌</span>
+            <span class="pin-text" id="pinnedText"></span>
+            <button class="pin-close" id="pinCloseBtn">✕</button>
+        </div>
+
         <div id="messages"></div>
-        <div class="input-panel" id="inputPanel">
-            <input type="text" id="msgInput" placeholder="Введите сообщение..." onkeypress="if(event.key === 'Enter') sendNewMessage()">
-            <button class="icon-btn" id="attachBtn" title="Прикрепить файл или фото">📎</button>
-            <button class="icon-btn" onclick="sendNewMessage()" title="Отправить текст">➤</button>
+
+        <div class="reply-indicator" id="replyIndicator">
+            <div class="reply-bar"></div>
+            <div class="reply-content">
+                <div class="reply-sender" id="replySender"></div>
+                <div class="reply-text" id="replyText"></div>
+            </div>
+            <button class="reply-close" id="replyCloseBtn">✕</button>
         </div>
-        <!-- Скрытый input для выбора файлов -->
-        <input type="file" id="fileInput" class="file-input" accept="image/*,video/*,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.*,text/plain,audio/*">
+
+        <div class="input-panel" id="inputPanel">
+            <button class="icon-btn" id="emojiToggleBtn" title="Эмодзи">😊</button>
+            <input type="text" id="msgInput" placeholder="Введите сообщение...">
+            <button class="send-btn" id="sendBtn" title="Отправить">➤</button>
+        </div>
+
+        <!-- Emoji Panel -->
+        <div class="emoji-panel" id="emojiPanel">
+            <div class="emoji-panel-header">
+                <span class="emoji-panel-title">Эмодзи</span>
+                <button class="emoji-close-btn" id="emojiCloseBtn">✕</button>
+            </div>
+            <div class="emoji-categories" id="emojiCategories"></div>
+            <div class="emoji-grid" id="emojiGrid"></div>
+        </div>
     </div>
 </div>
 
-<!-- 3D Секретная кнопка -->
+<!-- Secret Button -->
 <div class="secret-btn-wrapper" id="secretBtnWrapper" style="display:none;">
-    <button class="secret-btn pulse" id="secretBtn" onclick="openSecretPasswordModal()" title="Секретный чат">
-        <span class="lock-icon">🔐</span>
+    <button class="secret-btn pulse" id="secretBtn" title="Секретный чат">
+        <span id="secretBtnIcon">🔐</span>
     </button>
 </div>
 
-<!-- Модальное окно пароля для удаления -->
-<div class="modal-overlay" id="deletePasswordModal">
+<!-- Message Count -->
+<div class="msg-count-badge" id="msgCountBadge">
+    <span>💬</span>
+    <span id="msgCountText">0</span>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== CALCULATOR ===== -->
+<div id="calcScreen">
+    <div class="calc-header">
+        <button class="calc-back-btn" id="calcBackBtn">❮</button>
+        <h3>🧮 Калькулятор</h3>
+    </div>
+    <div class="calc-display">
+        <div class="calc-expression" id="calcExpression"></div>
+        <div class="calc-result" id="calcResult">0</div>
+    </div>
+    <div class="calc-buttons" id="calcButtons"></div>
+</div>
+
+<!-- ===== PRICE LIST ===== -->
+<div id="priceScreen">
+    <div class="price-header">
+        <button class="price-back-btn" id="priceBackBtn">❮</button>
+        <h3>⚡ Прайс-лист электрика — Махачкала</h3>
+    </div>
+    <div class="price-content" id="priceContent"></div>
+</div>
+
+<!-- ===== DEBTS SCREEN ===== -->
+<div id="debtsScreen">
+    <div class="debts-header">
+        <button class="debts-back-btn" id="debtsBackBtn">❮</button>
+        <h3>💰 Долги и расходы</h3>
+    </div>
+    <div class="debts-content" id="debtsContent"></div>
+</div>
+
+<!-- Modal: Delete Password -->
+<div class="modal-overlay" id="deleteModal">
     <div class="modal-box">
         <div class="lock-big">🗑️</div>
         <h3>Удаление сообщений</h3>
-        <p>Введите пароль для подтверждения удаления ВСЕХ сообщений</p>
-        <input type="password" id="deletePasswordInput" placeholder="••••••" maxlength="20" onkeypress="if(event.key === 'Enter') confirmDeleteWithPassword()">
-        <div class="modal-error" id="deletePasswordError"></div>
+        <p>Введите пароль для подтверждения удаления</p>
+        <input type="password" id="deletePwInput" placeholder="••••••" maxlength="20">
+        <div class="modal-error" id="deletePwError"></div>
         <div class="modal-buttons">
-            <button class="modal-btn cancel" onclick="closeDeletePasswordModal()">Отмена</button>
-            <button class="modal-btn confirm" onclick="confirmDeleteWithPassword()">Удалить</button>
+            <button class="modal-btn cancel" id="deleteModalCancel">Отмена</button>
+            <button class="modal-btn confirm" id="deleteModalConfirm">Удалить</button>
         </div>
     </div>
 </div>
 
-<!-- Модальное окно пароля для секретного чата -->
-<div class="modal-overlay" id="secretPasswordModal">
+<!-- Modal: Secret Password -->
+<div class="modal-overlay" id="secretModal">
     <div class="modal-box secret-modal">
         <div class="lock-big">🔐</div>
         <h3>Секретный чат</h3>
-        <p>Введите пароль для доступа к секретному чату</p>
-        <input type="password" id="secretPasswordInput" placeholder="•••" maxlength="10" onkeypress="if(event.key === 'Enter') confirmSecretPassword()">
-        <div class="modal-error" id="secretPasswordError"></div>
+        <p>Введите пароль для доступа</p>
+        <input type="password" id="secretPwInput" placeholder="•••" maxlength="10">
+        <div class="modal-error" id="secretPwError"></div>
         <div class="modal-buttons">
-            <button class="modal-btn cancel" onclick="closeSecretPasswordModal()">Отмена</button>
-            <button class="modal-btn confirm secret" onclick="confirmSecretPassword()">Войти</button>
+            <button class="modal-btn cancel" id="secretModalCancel">Отмена</button>
+            <button class="modal-btn confirm secret" id="secretModalConfirm">Войти</button>
         </div>
     </div>
 </div>
 
-<!-- Модальное окно: вход для смены паролей -->
-<div class="modal-overlay" id="changePasswordAuthModal">
+<!-- Modal: Auth for password change -->
+<div class="modal-overlay" id="authModal">
     <div class="modal-box">
         <div class="lock-big">⚙️</div>
         <h3>Управление паролями</h3>
-        <p>Введите мастер-пароль для доступа</p>
-        <input type="password" id="changePasswordAuthInput" placeholder="••••" maxlength="10" onkeypress="if(event.key === 'Enter') confirmChangePasswordAuth()">
-        <div class="modal-error" id="changePasswordAuthError"></div>
+        <p>Введите мастер-пароль</p>
+        <input type="password" id="authPwInput" placeholder="••••" maxlength="10">
+        <div class="modal-error" id="authPwError"></div>
         <div class="modal-buttons">
-            <button class="modal-btn cancel" onclick="closeChangePasswordAuthModal()">Отмена</button>
-            <button class="modal-btn confirm" style="background: linear-gradient(145deg, #0ea5e9, #0284c7);" onclick="confirmChangePasswordAuth()">Далее</button>
+            <button class="modal-btn cancel" id="authModalCancel">Отмена</button>
+            <button class="modal-btn confirm auth" id="authModalConfirm">Далее</button>
         </div>
     </div>
 </div>
 
-<!-- Модальное окно: изменение паролей -->
-<div class="modal-overlay" id="changePasswordPanelModal">
-    <div class="modal-box change-password-modal">
+<!-- Modal: Change Passwords -->
+<div class="modal-overlay" id="changePwModal">
+    <div class="modal-box change-pw-modal">
         <div class="lock-big">🔑</div>
         <h3>Изменение паролей</h3>
         <p>Оставьте поле пустым, чтобы не менять</p>
-
-        <div class="pw-change-section">
-            <label>Пароль удаления сообщений <span class="current-pw" id="currentDeletePwLabel">(текущий: 329126)</span></label>
-            <input type="text" id="newDeletePassword" placeholder="Новый пароль удаления" maxlength="20" autocomplete="off">
-        </div>
-
-        <div class="pw-change-section">
-            <label>Пароль секретного чата <span class="current-pw" id="currentSecretPwLabel">(текущий: 333)</span></label>
-            <input type="text" id="newSecretPassword" placeholder="Новый пароль секретного чата" maxlength="10" autocomplete="off">
-        </div>
-
-        <div class="modal-error" id="changePasswordError"></div>
-        <div class="modal-success" id="changePasswordSuccess"></div>
-
+        <div class="pw-change-section" id="pwChangeFields"></div>
+        <div class="modal-error" id="changePwError"></div>
+        <div class="modal-success" id="changePwSuccess"></div>
         <div class="modal-buttons">
-            <button class="modal-btn cancel" onclick="closeChangePasswordPanelModal()">Отмена</button>
-            <button class="modal-btn confirm change-pw" onclick="applyPasswordChanges()">💾 Сохранить</button>
+            <button class="modal-btn cancel" id="changePwModalCancel">Отмена</button>
+            <button class="modal-btn confirm change-pw" id="changePwModalConfirm">💾 Сохранить</button>
         </div>
     </div>
 </div>
 
+<!-- Modal: Debts Password -->
+<div class="modal-overlay" id="debtsPwModal">
+    <div class="modal-box debts-modal">
+        <div class="lock-big">💰</div>
+        <h3>Долги и расходы</h3>
+        <p>Введите пароль для доступа</p>
+        <input type="password" id="debtsPwInput" placeholder="••••" maxlength="10">
+        <div class="modal-error" id="debtsPwError"></div>
+        <div class="modal-buttons">
+            <button class="modal-btn cancel" id="debtsPwModalCancel">Отмена</button>
+            <button class="modal-btn confirm debts" id="debtsPwModalConfirm">Войти</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Debts Password Change -->
+<div class="modal-overlay" id="changeDebtsPwModal">
+    <div class="modal-box debts-modal">
+        <div class="lock-big">🔑</div>
+        <h3>Изменить пароль долгов</h3>
+        <div class="pw-change-section">
+            <label>Текущий пароль</label>
+            <input type="password" id="curDebtsPw" placeholder="••••" maxlength="10">
+            <label>Новый пароль</label>
+            <input type="text" id="newDebtsPw" placeholder="Новый пароль" maxlength="10" autocomplete="off">
+        </div>
+        <div class="modal-error" id="changeDebtsPwError"></div>
+        <div class="modal-success" id="changeDebtsPwSuccess"></div>
+        <div class="modal-buttons">
+            <button class="modal-btn cancel" id="changeDebtsPwCancel">Отмена</button>
+            <button class="modal-btn confirm debts" id="changeDebtsPwConfirm">💾 Сохранить</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Price Edit Auth -->
+<div class="modal-overlay" id="priceAuthModal">
+    <div class="modal-box">
+        <div class="lock-big">⚙️</div>
+        <h3>Редактирование прайса</h3>
+        <p>Введите мастер-пароль</p>
+        <input type="password" id="priceAuthPw" placeholder="••••" maxlength="10">
+        <div class="modal-error" id="priceAuthError"></div>
+        <div class="modal-buttons">
+            <button class="modal-btn cancel" id="priceAuthCancel">Отмена</button>
+            <button class="modal-btn confirm calc-confirm" id="priceAuthConfirm">Далее</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Price Edit -->
+<div class="modal-overlay" id="priceEditModal">
+    <div class="modal-box change-pw-modal" style="max-width:500px;">
+        <div class="lock-big">✏️</div>
+        <h3>Редактирование цен</h3>
+        <div class="price-edit-list" id="priceEditList"></div>
+        <div class="modal-error" id="priceEditError"></div>
+        <div class="modal-success" id="priceEditSuccess"></div>
+        <div class="modal-buttons">
+            <button class="modal-btn cancel" id="priceEditCancel">Отмена</button>
+            <button class="modal-btn confirm calc-confirm" id="priceEditConfirm">💾 Сохранить</button>
+        </div>
+    </div>
+</div>
+
+<input type="file" id="fileInput" class="file-input" accept="image/*,video/*,application/pdf,text/plain,audio/*">
+
 <script type="module">
-    // Импорт Firebase SDK 10.8.0
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
     import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, serverTimestamp, getDocs, writeBatch } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
     import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
 
-    // Конфиг Firebase
     const firebaseConfig = {
         apiKey: "AIzaSyDwGWAMY3ivKfzpZLQ87kB7tnj9GS3KcV",
         authDomain: "whatsapp-fc91e.firebaseapp.com",
@@ -799,527 +1953,1099 @@
     const db = getFirestore(app);
     const storage = getStorage(app);
 
-    // ID пользователя
     let myId = localStorage.getItem('wa_uid') || "User-" + Math.floor(Math.random() * 9000) + Math.floor(Math.random() * 9000);
     localStorage.setItem('wa_uid', myId);
-    document.getElementById('myIdDisplay').innerText = "Ваш ID: " + myId;
+    document.getElementById('myIdDisplay').innerText = "ID: " + myId;
 
-    // Коллекции
     const messagesRef = collection(db, "messages");
     const secretMessagesRef = collection(db, "secret_messages");
 
-    // Состояния
     let isUploading = false;
     let isSecretChat = false;
     let currentMessagesRef = messagesRef;
     let unsubscribeMessages = null;
+    let allMessages = [];
+    let replyTo = null;
+    let pinnedMessage = null;
 
-    // Пароли — из localStorage или по умолчанию
     const DEFAULT_DELETE_PASSWORD = "329126";
     const DEFAULT_SECRET_PASSWORD = "333";
     const MASTER_PASSWORD = "1984";
+    const DEFAULT_DEBTS_PASSWORD = "8888";
 
     let deletePassword = localStorage.getItem('delete_pw') || DEFAULT_DELETE_PASSWORD;
     let secretPassword = localStorage.getItem('secret_pw') || DEFAULT_SECRET_PASSWORD;
+    let debtsPassword = localStorage.getItem('debts_pw') || DEFAULT_DEBTS_PASSWORD;
+    let isDarkTheme = localStorage.getItem('theme') !== 'light';
 
-    // Обновить метки текущих паролей
-    function updatePasswordLabels() {
-        const maskedDelete = maskPassword(deletePassword);
-        const maskedSecret = maskPassword(secretPassword);
-        document.getElementById('currentDeletePwLabel').innerText = `(текущий: ${maskedDelete})`;
-        document.getElementById('currentSecretPwLabel').innerText = `(текущий: ${maskedSecret})`;
+    function maskPw(pw) { return pw ? '•'.repeat(pw.length) : '—'; }
+
+    function applyTheme() {
+        document.body.classList.toggle('light-theme', !isDarkTheme);
+    }
+    applyTheme();
+
+    function showToast(message, type = 'info') {
+        const t = document.getElementById('toast');
+        t.textContent = message;
+        t.className = 'toast ' + type + ' show';
+        setTimeout(() => t.classList.remove('show'), 2500);
     }
 
-    function maskPassword(pw) {
-        if (!pw) return '—';
-        return '•'.repeat(pw.length);
+    function escapeHtml(str) {
+        const d = document.createElement('div');
+        d.textContent = str;
+        return d.innerHTML;
     }
 
-    updatePasswordLabels();
+    function escapeRegex(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
 
-    // Показать кнопку секретного чата при входе
-    document.body.addEventListener('click', () => {
-        if (document.body.classList.contains('in-chat')) {
-            document.getElementById('secretBtnWrapper').style.display = 'block';
-        }
-    });
+    function highlightSearch(text, term) {
+        if (!term) return escapeHtml(text);
+        const regex = new RegExp(`(${escapeRegex(term)})`, 'gi');
+        return escapeHtml(text).replace(regex, '<mark>$1</mark>');
+    }
 
-    // Функция для подписки на сообщения
-    function subscribeToMessages(msgRef, containerId, isSecret) {
-        if (unsubscribeMessages) {
-            unsubscribeMessages();
-        }
+    // ===== Header Buttons =====
+    function buildHeaderButtons() {
+        const container = document.getElementById('headerActions');
+        container.innerHTML = '';
 
+        const calcBtn = document.createElement('button');
+        calcBtn.className = 'btn-3d calc-btn';
+        calcBtn.title = 'Калькулятор';
+        calcBtn.textContent = '🧮';
+        calcBtn.addEventListener('click', () => {
+            document.getElementById('calcScreen').classList.add('active');
+            resetCalc();
+        });
+        container.appendChild(calcBtn);
+
+        const priceBtn = document.createElement('button');
+        priceBtn.className = 'btn-3d pricelist-btn';
+        priceBtn.title = 'Прайс-лист электрика';
+        priceBtn.innerHTML = '⚡ <span>Прайс</span>';
+        priceBtn.addEventListener('click', () => {
+            document.getElementById('priceScreen').classList.add('active');
+            renderPrices();
+        });
+        container.appendChild(priceBtn);
+
+        const debtsBtn = document.createElement('button');
+        debtsBtn.className = 'btn-3d debts-btn';
+        debtsBtn.title = 'Долги';
+        debtsBtn.innerHTML = '💰 <span>Долги</span>';
+        debtsBtn.addEventListener('click', () => {
+            document.getElementById('debtsPwModal').classList.add('active');
+            document.getElementById('debtsPwInput').value = '';
+            document.getElementById('debtsPwError').innerText = '';
+            setTimeout(() => document.getElementById('debtsPwInput').focus(), 100);
+        });
+        container.appendChild(debtsBtn);
+
+        const delBtn = document.createElement('button');
+        delBtn.className = 'btn-3d delete-btn';
+        delBtn.title = 'Удалить все сообщения';
+        delBtn.textContent = '🗑️';
+        delBtn.addEventListener('click', () => {
+            document.getElementById('deleteModal').classList.add('active');
+            document.getElementById('deletePwInput').value = '';
+            document.getElementById('deletePwError').innerText = '';
+            setTimeout(() => document.getElementById('deletePwInput').focus(), 100);
+        });
+        container.appendChild(delBtn);
+
+        const setBtn = document.createElement('button');
+        setBtn.className = 'btn-3d settings-btn';
+        setBtn.title = 'Управление паролями';
+        setBtn.textContent = '⚙️';
+        setBtn.addEventListener('click', () => {
+            document.getElementById('authModal').classList.add('active');
+            document.getElementById('authPwInput').value = '';
+            document.getElementById('authPwError').innerText = '';
+            setTimeout(() => document.getElementById('authPwInput').focus(), 100);
+        });
+        container.appendChild(setBtn);
+    }
+
+    buildHeaderButtons();
+
+    // ===== Subscribe to messages =====
+    function subscribeToMessages(msgRef, isSecret) {
+        if (unsubscribeMessages) unsubscribeMessages();
         const q = query(msgRef, orderBy("ts", "asc"));
         unsubscribeMessages = onSnapshot(q, (snapshot) => {
-            const box = document.getElementById(containerId);
-            if (!box) return;
-            box.innerHTML = "";
-
-            snapshot.forEach((doc) => {
-                const data = doc.data();
-                const isMy = data.sender === myId;
-                const msgDiv = document.createElement('div');
-                msgDiv.className = `msg ${isMy ? 'my' : 'others'}`;
-
-                // Бейдж секретного чата
-                if (isSecret) {
-                    const badge = document.createElement('div');
-                    badge.className = 'secret-badge';
-                    badge.innerHTML = '🔒 Секретный';
-                    msgDiv.appendChild(badge);
-                }
-
-                // Имя отправителя
-                const senderSpan = document.createElement('div');
-                senderSpan.className = 'msg-sender';
-                senderSpan.innerText = data.sender;
-                msgDiv.appendChild(senderSpan);
-
-                // Содержимое
-                if (data.type === 'image') {
-                    const imgContainer = document.createElement('div');
-                    imgContainer.className = 'file-attachment';
-                    const img = document.createElement('img');
-                    img.src = data.url;
-                    img.alt = data.fileName || 'Изображение';
-                    img.style.maxWidth = '100%';
-                    img.style.maxHeight = '200px';
-                    img.style.borderRadius = '8px';
-                    img.style.cursor = 'pointer';
-                    img.onclick = () => window.open(data.url, '_blank');
-                    imgContainer.appendChild(img);
-                    msgDiv.appendChild(imgContainer);
-                    if (data.caption) {
-                        const captionDiv = document.createElement('div');
-                        captionDiv.style.marginTop = '5px';
-                        captionDiv.innerText = data.caption;
-                        msgDiv.appendChild(captionDiv);
-                    }
-                } else if (data.type === 'file') {
-                    const fileDiv = document.createElement('div');
-                    fileDiv.className = 'file-attachment';
-                    const link = document.createElement('a');
-                    link.href = data.url;
-                    link.target = '_blank';
-                    link.download = data.fileName || 'файл';
-                    link.innerText = `📄 ${data.fileName || 'Скачать файл'}`;
-                    fileDiv.appendChild(link);
-                    msgDiv.appendChild(fileDiv);
-                    if (data.caption) {
-                        const captionDiv = document.createElement('div');
-                        captionDiv.style.marginTop = '5px';
-                        captionDiv.innerText = data.caption;
-                        msgDiv.appendChild(captionDiv);
-                    }
-                } else {
-                    const textDiv = document.createElement('div');
-                    textDiv.innerText = data.text || '';
-                    msgDiv.appendChild(textDiv);
-                }
-
-                box.appendChild(msgDiv);
-            });
-
-            box.scrollTop = box.scrollHeight;
+            allMessages = [];
+            snapshot.forEach((doc) => allMessages.push({ id: doc.id, ...doc.data() }));
+            renderMessages(isSecret);
+            updateMsgCount(allMessages.length);
         });
     }
 
-    // Инициализация общего чата
-    subscribeToMessages(messagesRef, 'messages', false);
+    function renderMessages(isSecret) {
+        const box = document.getElementById('messages');
+        const searchTerm = document.getElementById('searchInput').value.trim().toLowerCase();
 
-    // Отправка сообщения (общий или секретный)
-    window.sendNewMessage = async () => {
-        const input = document.getElementById('msgInput');
-        const text = input.value.trim();
-        if (!text) return;
-
-        try {
-            await addDoc(currentMessagesRef, {
-                sender: myId,
-                text: text,
-                type: 'text',
-                ts: serverTimestamp()
-            });
-            input.value = "";
-        } catch (e) {
-            console.error("Ошибка отправки текста:", e);
-            alert("Ошибка отправки. Проверьте правила Firestore.");
-        }
-    };
-
-    // Загрузка файла
-    async function uploadAndSendFile(file) {
-        if (!file) return;
-        if (isUploading) {
-            alert("Подождите, предыдущий файл еще загружается...");
-            return;
+        let filtered = allMessages;
+        if (searchTerm) {
+            filtered = allMessages.filter(m => (m.text || '').toLowerCase().includes(searchTerm));
+            const sr = document.getElementById('searchResults');
+            sr.innerText = `Найдено: ${filtered.length} из ${allMessages.length}`;
+            sr.classList.add('visible');
+        } else {
+            document.getElementById('searchResults').innerText = '';
+            document.getElementById('searchResults').classList.remove('visible');
         }
 
-        const isImage = file.type.startsWith('image/');
-        const fileType = isImage ? 'image' : 'file';
+        box.innerHTML = '';
 
-        const timestamp = Date.now();
-        const random = Math.floor(Math.random() * 10000);
-        const ext = file.name.split('.').pop();
-        const safeName = `${timestamp}_${random}_${file.name.replace(/[^a-zA-Z0-9.-]/g, '_')}`;
-        const storagePath = isSecretChat ? `secret_files/${safeName}` : `chat_files/${safeName}`;
-        const storageRef = ref(storage, storagePath);
+        filtered.forEach((data) => {
+            const isMy = data.sender === myId;
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'msg ' + (isMy ? 'my' : 'others');
+            msgDiv.dataset.msgId = data.id;
 
-        isUploading = true;
-        const attachBtn = document.getElementById('attachBtn');
-        const originalBtnText = attachBtn.innerHTML;
-        attachBtn.innerHTML = "⏳";
-        attachBtn.disabled = true;
+            if (isSecret) {
+                const badge = document.createElement('div');
+                badge.className = 'secret-badge';
+                badge.innerHTML = '🔒 Секретный';
+                msgDiv.appendChild(badge);
+            }
 
-        try {
-            const snapshot = await uploadBytes(storageRef, file);
-            const downloadURL = await getDownloadURL(snapshot.ref);
+            if (data.replyTo) {
+                const rp = document.createElement('div');
+                rp.className = 'msg-reply-preview';
+                rp.innerHTML = '<div class="reply-sender">↩ ' + escapeHtml(data.replyTo.sender) + '</div><div class="reply-text">' + escapeHtml(data.replyTo.text || 'Файл') + '</div>';
+                msgDiv.appendChild(rp);
+            }
 
-            await addDoc(currentMessagesRef, {
-                sender: myId,
-                type: fileType,
-                url: downloadURL,
-                fileName: file.name,
-                fileSize: file.size,
-                mimeType: file.type,
-                caption: null,
-                ts: serverTimestamp()
-            });
+            const senderEl = document.createElement('div');
+            senderEl.className = 'msg-sender';
+            senderEl.textContent = data.sender;
+            msgDiv.appendChild(senderEl);
 
-            document.getElementById('fileInput').value = '';
-        } catch (error) {
-            console.error("Ошибка загрузки файла:", error);
-            alert("Не удалось загрузить файл.\n" + error.message);
-        } finally {
-            isUploading = false;
-            attachBtn.innerHTML = originalBtnText;
-            attachBtn.disabled = false;
+            let displayText = data.text || '';
+            if (searchTerm && displayText) {
+                displayText = highlightSearch(displayText, searchTerm);
+            }
+
+            if (data.type === 'image') {
+                const fc = document.createElement('div');
+                fc.className = 'file-attachment';
+                const img = document.createElement('img');
+                img.src = data.url;
+                img.alt = data.fileName || 'Изображение';
+                img.onclick = () => window.open(data.url, '_blank');
+                fc.appendChild(img);
+                msgDiv.appendChild(fc);
+                if (data.caption) {
+                    const cd = document.createElement('div');
+                    cd.style.marginTop = '5px';
+                    cd.innerHTML = searchTerm ? highlightSearch(data.caption, searchTerm) : escapeHtml(data.caption);
+                    msgDiv.appendChild(cd);
+                }
+            } else if (data.type === 'file') {
+                const fd = document.createElement('div');
+                fd.className = 'file-attachment';
+                const link = document.createElement('a');
+                link.href = data.url;
+                link.target = '_blank';
+                link.textContent = '📄 ' + (data.fileName || 'Файл');
+                fd.appendChild(link);
+                msgDiv.appendChild(fd);
+            } else {
+                const td = document.createElement('div');
+                td.innerHTML = displayText;
+                msgDiv.appendChild(td);
+            }
+
+            const timeEl = document.createElement('div');
+            timeEl.className = 'msg-time';
+            if (data.ts && data.ts.toDate) {
+                const d = data.ts.toDate();
+                timeEl.textContent = d.toLocaleTimeString('ru', { hour: '2-digit', minute: '2-digit' });
+            }
+            msgDiv.appendChild(timeEl);
+
+            if (isMy) {
+                const actions = document.createElement('div');
+                actions.className = 'msg-actions';
+
+                const replyBtn = document.createElement('button');
+                replyBtn.className = 'msg-action-btn';
+                replyBtn.textContent = '↩';
+                replyBtn.title = 'Ответить';
+                replyBtn.addEventListener('click', (e) => { e.stopPropagation(); setReply(data); });
+                actions.appendChild(replyBtn);
+
+                const pinBtn = document.createElement('button');
+                pinBtn.className = 'msg-action-btn' + (pinnedMessage && pinnedMessage.id === data.id ? ' pinned' : '');
+                pinBtn.textContent = (pinnedMessage && pinnedMessage.id === data.id) ? '📌' : '📍';
+                pinBtn.title = pinnedMessage && pinnedMessage.id === data.id ? 'Открепить' : 'Закрепить';
+                pinBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePin(data); });
+                actions.appendChild(pinBtn);
+
+                msgDiv.appendChild(actions);
+            }
+
+            box.appendChild(msgDiv);
+        });
+
+        box.scrollTop = box.scrollHeight;
+    }
+
+    subscribeToMessages(messagesRef, false);
+
+    function updateMsgCount(count) {
+        const badge = document.getElementById('msgCountBadge');
+        if (count > 0) {
+            document.getElementById('msgCountText').textContent = count;
+            badge.classList.add('active');
+        } else {
+            badge.classList.remove('active');
         }
     }
 
-    function onFileSelected(event) {
-        const file = event.target.files[0];
-        if (file) {
-            uploadAndSendFile(file);
-        }
-    }
-
-    document.getElementById('attachBtn').addEventListener('click', () => {
-        document.getElementById('fileInput').click();
+    // ===== Search =====
+    document.getElementById('searchInput').addEventListener('input', () => {
+        const val = document.getElementById('searchInput').value;
+        document.getElementById('searchClear').classList.toggle('visible', val.length > 0);
+        renderMessages(isSecretChat);
     });
 
-    document.getElementById('fileInput').addEventListener('change', onFileSelected);
+    document.getElementById('searchClear').addEventListener('click', () => {
+        document.getElementById('searchInput').value = '';
+        document.getElementById('searchClear').classList.remove('visible');
+        renderMessages(isSecretChat);
+    });
 
-    // ==================== УДАЛЕНИЕ С ПАРОЛЕМ ====================
+    // ===== Reply =====
+    function setReply(msgData) {
+        replyTo = msgData;
+        document.getElementById('replySender').textContent = msgData.sender;
+        document.getElementById('replyText').textContent = msgData.text || (msgData.type === 'image' ? '📷 Фото' : '📄 Файл');
+        document.getElementById('replyIndicator').classList.add('active');
+        document.getElementById('msgInput').focus();
+    }
 
-    window.openDeletePasswordModal = function() {
-        const modal = document.getElementById('deletePasswordModal');
-        modal.classList.add('active');
-        const input = document.getElementById('deletePasswordInput');
-        input.value = '';
-        document.getElementById('deletePasswordError').innerText = '';
-        setTimeout(() => input.focus(), 100);
+    function cancelReply() {
+        replyTo = null;
+        document.getElementById('replyIndicator').classList.remove('active');
+    }
+
+    document.getElementById('replyCloseBtn').addEventListener('click', cancelReply);
+
+    // ===== Pin =====
+    function togglePin(msgData) {
+        if (pinnedMessage && pinnedMessage.id === msgData.id) {
+            pinnedMessage = null;
+            document.getElementById('pinnedBar').classList.remove('active');
+            showToast('📌 Закрепление снято', 'info');
+        } else {
+            pinnedMessage = msgData;
+            document.getElementById('pinnedText').textContent = msgData.sender + ': ' + (msgData.text || 'Файл');
+            document.getElementById('pinnedBar').classList.add('active');
+            showToast('📌 Сообщение закреплено', 'success');
+        }
+        renderMessages(isSecretChat);
+    }
+
+    document.getElementById('pinCloseBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        pinnedMessage = null;
+        document.getElementById('pinnedBar').classList.remove('active');
+    });
+
+    document.getElementById('pinnedBar').addEventListener('click', () => {
+        if (!pinnedMessage) return;
+        const el = document.querySelector('[data-msg-id="' + pinnedMessage.id + '"]');
+        if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            el.classList.add('highlighted');
+            setTimeout(() => el.classList.remove('highlighted'), 1500);
+        }
+    });
+
+    // ===== EMOJI PANEL =====
+    const emojiData = {
+        '😀': ['😀','😃','😄','😁','😆','😅','🤣','😂','🙂','🙃','😉','😊','😇','🥰','😍','🤩','😘','😗','😚','😙','🥲','😋','😛','😜','🤪','😝','🤑','🤗','🤭','🤫','🤔','🫡','🤐','🤨','😐','😑','😶','🫥','😏','😒','🙄','😬','🤥','😌','😔','😪','🤤','😴','😷','🤒','🤕','🤢','🤮','🥵','🥶','🥴','😵','🤯','🤠','🥳','🥸','😎','🤓','🧐'],
+        '👋': ['👋','🤚','🖐️','✋','🖖','👌','🤌','🤏','✌️','🤞','🫰','🤟','🤘','🤙','👈','👉','👆','👇','☝️','👍','👎','✊','👊','🤛','🤜','👏','🙌','🫶','👐','🤲','🤝','🙏','💪','🦾','🦿','🦵','🦶','👂','🦻','👃','🧠','🫀','🫁','🦷','🦴','👀','👁️','👅','👄','🫦'],
+        '❤️': ['❤️','🧡','💛','💚','💙','💜','🖤','🤍','🤎','❤️‍🔥','❤️‍🩹','❣️','💕','💞','💓','💗','💖','💘','💝','💟','♥️','🫶','💌','💋'],
+        '🌸': ['🌸','💐','🌷','🌹','🥀','🌺','🌻','🌼','🪻','🌿','☘️','🍀','🍁','🍂','🍃','🪹','🪺','🌲','🌳','🌴','🌵','🌾','🌱','🪴','🌍','🌎','🌏','🌕','🌖','🌗','🌘','🌑','🌒','🌓','🌔','🌙','🌚','🌛','🌜','⭐','🌟','🌠','☁️','⛅','🌈','🔥','💧','🌊','❄️','🌨️','⚡','🌪️','🌫️'],
+        '🍔': ['🍏','🍎','🍐','🍊','🍋','🍌','🍉','🍇','🍓','🫐','🍈','🍒','🍑','🥭','🍍','🥥','🥝','🍅','🍆','🥑','🥦','🥬','🥒','🌶️','🫑','🌽','🥕','🫒','🧄','🧅','🥔','🍠','🥐','🥖','🍞','🥨','🥯','🧀','🥚','🍳','🧈','🥞','🧇','🥓','🥩','🍗','🍖','🌭','🍔','🍟','🍕','🫓','🥪','🥙','🧆','🌮','🌯','🫔','🥗','🥘','🫕','🥫','🍝','🍜','🍲','🍛','🍣','🍱','🥟','🦪','🍤','🍙','🍚','🍘','🍥','🥠','🥮','🍢','🍡','🍧','🍨','🍦','🥧','🧁','🍰','🎂','🍮','🍭','🍬','🍫','🍿','🍩','🍪','🌰','🥜','🍯','🥛','🍼','🫖','☕','🍵','🧃','🥤','🧋','🍶','🍺','🍻','🥂','🍷','🥃','🍸','🍹','🧉','🍾'],
+        '🎉': ['🎉','🎊','🎈','🎁','🎀','🏆','🏅','🥇','🥈','🥉','⚽','🏀','🏈','⚾','🎾','🏐','🏉','🎱','🪀','🏓','🏸','🏒','🥊','🥋','🎯','🎲','🧩','♟️','🎭','🎨','🎬','🎤','🎧','🎼','🎹','🥁','🪘','🎷','🎺','🪗','🎸','🪕','🎻','💻','🖥️','📱','📞','📟','📠','🔋','🔌','💡','🔦','📺','📻','🎙️','📷','📹','🎥','📽️','💬','🗨️'],
+        '🚗': ['🚗','🚕','🚙','🚌','🚎','🏎️','🚓','🚑','🚒','🚐','🛻','🚚','🚛','🚜','🏍️','🛵','🚲','🛴','🛹','🛼','🚨','🚔','🚍','🚘','🚖','🛞','🚡','🚠','🚟','🚃','🚋','🚞','🚝','🚄','🚅','🚈','🚂','🚆','🚇','🚊','🚉','✈️','🛫','🛬','🛩️','💺','🛰️','🚀','🛸','🚁','🛶','⛵','🚤','🛳️','⛴️','🚢','⚓'],
+        '🏷️': ['✅','❌','⭕','🚫','❗','❓','‼️','⁉️','💯','🔴','🟠','🟡','🟢','🔵','🟣','⚫','⚪','🟤','🔶','🔷','🔸','🔹','🔺','🔻','💠','🔘','🔳','🔲','♾️','💲','©️','®️','™️','🔇','🔈','🔉','🔊','🔔','🔕','📢','📣','💥','💫','💦','💨','🕳️','💬','🗯️','💭','🏳️','🏴','🏁','🚩']
     };
 
-    window.closeDeletePasswordModal = function() {
-        document.getElementById('deletePasswordModal').classList.remove('active');
-    };
+    let currentEmojiCat = Object.keys(emojiData)[0];
 
-    window.confirmDeleteWithPassword = async function() {
-        const input = document.getElementById('deletePasswordInput');
-        const errorDiv = document.getElementById('deletePasswordError');
-        const password = input.value.trim();
+    function buildEmojiPanel() {
+        const catsContainer = document.getElementById('emojiCategories');
+        catsContainer.innerHTML = '';
 
-        if (password !== deletePassword) {
-            errorDiv.innerText = '❌ Неверный пароль!';
+        Object.keys(emojiData).forEach((cat) => {
+            const btn = document.createElement('button');
+            btn.className = 'emoji-cat-btn' + (cat === currentEmojiCat ? ' active' : '');
+            btn.textContent = cat;
+            btn.addEventListener('click', () => {
+                currentEmojiCat = cat;
+                buildEmojiPanel();
+            });
+            catsContainer.appendChild(btn);
+        });
+
+        const grid = document.getElementById('emojiGrid');
+        grid.innerHTML = '';
+        emojiData[currentEmojiCat].forEach((emojiChar) => {
+            const btn = document.createElement('button');
+            btn.className = 'emoji-item';
+            btn.textContent = emojiChar;
+            btn.addEventListener('click', () => {
+                const input = document.getElementById('msgInput');
+                const start = input.selectionStart;
+                const end = input.selectionEnd;
+                input.value = input.value.substring(0, start) + emojiChar + input.value.substring(end);
+                input.focus();
+                input.selectionStart = input.selectionEnd = start + emojiChar.length;
+            });
+            grid.appendChild(btn);
+        });
+    }
+
+    buildEmojiPanel();
+
+    document.getElementById('emojiToggleBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        document.getElementById('emojiPanel').classList.toggle('active');
+    });
+
+    document.getElementById('emojiCloseBtn').addEventListener('click', () => {
+        document.getElementById('emojiPanel').classList.remove('active');
+    });
+
+    document.addEventListener('click', (e) => {
+        const panel = document.getElementById('emojiPanel');
+        const toggleBtn = document.getElementById('emojiToggleBtn');
+        if (panel.classList.contains('active') && !panel.contains(e.target) && !toggleBtn.contains(e.target)) {
+            panel.classList.remove('active');
+        }
+    });
+
+    // ===== Send Message =====
+    async function sendMessage() {
+        const input = document.getElementById('msgInput');
+        const text = input.value.trim();
+        if (!text && !replyTo) return;
+
+        try {
+            const msgData = {
+                sender: myId,
+                text: text || '↩ Ответ',
+                type: 'text',
+                ts: serverTimestamp()
+            };
+            if (replyTo) {
+                msgData.replyTo = { sender: replyTo.sender, text: replyTo.text || 'Файл', id: replyTo.id };
+            }
+            await addDoc(currentMessagesRef, msgData);
+            input.value = '';
+            cancelReply();
+        } catch (e) {
+            console.error(e);
+            showToast("❌ Ошибка отправки", "error");
+        }
+    }
+
+    document.getElementById('sendBtn').addEventListener('click', sendMessage);
+    document.getElementById('msgInput').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') sendMessage();
+    });
+
+    function updateSendButton() {
+        const btn = document.getElementById('sendBtn');
+        btn.classList.toggle('secret-send', isSecretChat);
+    }
+
+    // ===== Delete with Password =====
+    document.getElementById('deleteModalCancel').addEventListener('click', () => {
+        document.getElementById('deleteModal').classList.remove('active');
+    });
+
+    document.getElementById('deleteModalConfirm').addEventListener('click', async () => {
+        const input = document.getElementById('deletePwInput');
+        const errDiv = document.getElementById('deletePwError');
+        if (input.value.trim() !== deletePassword) {
+            errDiv.textContent = '❌ Неверный пароль!';
             input.classList.add('shake');
             setTimeout(() => input.classList.remove('shake'), 500);
             input.value = '';
             input.focus();
             return;
         }
-
-        closeDeletePasswordModal();
+        document.getElementById('deleteModal').classList.remove('active');
         await clearAllMessages();
-    };
+    });
 
-    // Функция удаления всех сообщений
+    document.getElementById('deletePwInput').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') document.getElementById('deleteModalConfirm').click();
+    });
+
     async function clearAllMessages() {
-        const clearBtn = document.getElementById('clearAllBtn');
-        clearBtn.disabled = true;
-        clearBtn.style.opacity = '0.5';
-
         try {
             const snapshot = await getDocs(currentMessagesRef);
-            if (snapshot.empty) {
-                alert("Сообщений нет, очистка не требуется.");
-                return;
-            }
+            if (snapshot.empty) { showToast("ℹ️ Сообщений нет", "info"); return; }
 
             const batches = [];
             let batch = writeBatch(db);
             let count = 0;
-
             for (const doc of snapshot.docs) {
                 batch.delete(doc.ref);
                 count++;
-                if (count === 500) {
-                    batches.push(batch.commit());
-                    batch = writeBatch(db);
-                    count = 0;
-                }
+                if (count === 500) { batches.push(batch.commit()); batch = writeBatch(db); count = 0; }
             }
-            if (count > 0) {
-                batches.push(batch.commit());
-            }
-
+            if (count > 0) batches.push(batch.commit());
             await Promise.all(batches);
-            const chatName = isSecretChat ? "Секретный чат" : "Общий чат";
-            alert("✅ Все сообщения в \"" + chatName + "\" удалены!");
-        } catch (error) {
-            console.error("Ошибка при удалении:", error);
-            alert("Не удалось удалить сообщения.\n" + error.message);
-        } finally {
-            clearBtn.disabled = false;
-            clearBtn.style.opacity = '1';
+            const name = isSecretChat ? "Секретном чате" : "Общем чате";
+            showToast('✅ Все сообщения в "' + name + '" удалены!', 'success');
+        } catch (err) {
+            console.error(err);
+            showToast("❌ Не удалось удалить", "error");
         }
     }
 
-    // Кнопка очистки с проверкой пароля
-    document.getElementById('clearAllBtn').addEventListener('click', () => {
-        openDeletePasswordModal();
+    // ===== Secret Chat =====
+    document.getElementById('secretBtn').addEventListener('click', () => {
+        if (isSecretChat) { exitSecretChat(); return; }
+        document.getElementById('secretModal').classList.add('active');
+        document.getElementById('secretPwInput').value = '';
+        document.getElementById('secretPwError').innerText = '';
+        setTimeout(() => document.getElementById('secretPwInput').focus(), 100);
     });
 
-    // ==================== СЕКРЕТНЫЙ ЧАТ ====================
+    document.getElementById('secretModalCancel').addEventListener('click', () => {
+        document.getElementById('secretModal').classList.remove('active');
+    });
 
-    window.openSecretPasswordModal = function() {
-        // Если уже в секретном чате — выйти
-        if (isSecretChat) {
-            exitSecretChat();
-            return;
-        }
-
-        const modal = document.getElementById('secretPasswordModal');
-        modal.classList.add('active');
-        const input = document.getElementById('secretPasswordInput');
-        input.value = '';
-        document.getElementById('secretPasswordError').innerText = '';
-        setTimeout(() => input.focus(), 100);
-    };
-
-    window.closeSecretPasswordModal = function() {
-        document.getElementById('secretPasswordModal').classList.remove('active');
-    };
-
-    window.confirmSecretPassword = function() {
-        const input = document.getElementById('secretPasswordInput');
-        const errorDiv = document.getElementById('secretPasswordError');
-        const password = input.value.trim();
-
-        if (password !== secretPassword) {
-            errorDiv.innerText = '❌ Неверный пароль!';
+    document.getElementById('secretModalConfirm').addEventListener('click', () => {
+        const input = document.getElementById('secretPwInput');
+        const errDiv = document.getElementById('secretPwError');
+        if (input.value.trim() !== secretPassword) {
+            errDiv.textContent = '❌ Неверный пароль!';
             input.classList.add('shake');
             setTimeout(() => input.classList.remove('shake'), 500);
             input.value = '';
             input.focus();
             return;
         }
-
-        closeSecretPasswordModal();
+        document.getElementById('secretModal').classList.remove('active');
         enterSecretChat();
-    };
+    });
+
+    document.getElementById('secretPwInput').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') document.getElementById('secretModalConfirm').click();
+    });
 
     function enterSecretChat() {
         isSecretChat = true;
         currentMessagesRef = secretMessagesRef;
-
-        // UI обновления
-        const header = document.getElementById('chatHeader');
-        header.classList.add('secret');
-
-        const title = document.getElementById('chatTitle');
-        title.innerHTML = '🔒 Секретный чат <span class="secret-indicator">(шифрование)</span>';
-
-        const messagesDiv = document.getElementById('messages');
-        messagesDiv.classList.add('secret');
-        messagesDiv.innerHTML = '<div style="text-align:center; opacity:0.5; margin-top:40px; font-size:13px;">🔒 Загрузка секретных сообщений...</div>';
-
-        const inputPanel = document.getElementById('inputPanel');
-        inputPanel.classList.add('secret');
-
-        const banner = document.getElementById('secretBanner');
-        banner.classList.add('active');
-
-        // Кнопка секретного чата меняет иконку
-        const secretBtn = document.getElementById('secretBtn');
-        secretBtn.innerHTML = '<span class="lock-icon">🔓</span>';
-        secretBtn.classList.remove('pulse');
-
-        // Подписаться на секретные сообщения
-        subscribeToMessages(secretMessagesRef, 'messages', true);
+        document.getElementById('chatHeader').classList.add('secret');
+        document.getElementById('chatTitle').innerHTML = '🔒 Секретный чат <span class="secret-indicator">(шифрование)</span>';
+        document.getElementById('messages').classList.add('secret');
+        document.getElementById('inputPanel').classList.add('secret');
+        document.getElementById('secretBanner').classList.add('active');
+        document.getElementById('secretBtnIcon').textContent = '🔓';
+        document.getElementById('secretBtn').classList.remove('pulse');
+        updateSendButton();
+        cancelReply();
+        subscribeToMessages(secretMessagesRef, true);
+        showToast('🔒 Секретный чат активирован', 'info');
     }
 
-    window.exitSecretChat = function() {
+    function exitSecretChat() {
         isSecretChat = false;
         currentMessagesRef = messagesRef;
+        document.getElementById('chatHeader').classList.remove('secret');
+        document.getElementById('chatTitle').innerHTML = 'Общий чат';
+        document.getElementById('messages').classList.remove('secret');
+        document.getElementById('inputPanel').classList.remove('secret');
+        document.getElementById('secretBanner').classList.remove('active');
+        document.getElementById('secretBtnIcon').textContent = '🔐';
+        document.getElementById('secretBtn').classList.add('pulse');
+        updateSendButton();
+        cancelReply();
+        subscribeToMessages(messagesRef, false);
+    }
 
-        // UI обновления
-        const header = document.getElementById('chatHeader');
-        header.classList.remove('secret');
+    // ===== Auth for password change =====
+    document.getElementById('authModalCancel').addEventListener('click', () => {
+        document.getElementById('authModal').classList.remove('active');
+    });
 
-        const title = document.getElementById('chatTitle');
-        title.innerHTML = 'Общий чат (файлы и фото)';
-
-        const messagesDiv = document.getElementById('messages');
-        messagesDiv.classList.remove('secret');
-        messagesDiv.innerHTML = '';
-
-        const inputPanel = document.getElementById('inputPanel');
-        inputPanel.classList.remove('secret');
-
-        const banner = document.getElementById('secretBanner');
-        banner.classList.remove('active');
-
-        // Кнопка секретного чата
-        const secretBtn = document.getElementById('secretBtn');
-        secretBtn.innerHTML = '<span class="lock-icon">🔐</span>';
-        secretBtn.classList.add('pulse');
-
-        // Подписаться на обычные сообщения
-        subscribeToMessages(messagesRef, 'messages', false);
-    };
-
-    // ==================== ИЗМЕНЕНИЕ ПАРОЛЕЙ ====================
-
-    window.openChangePasswordAuthModal = function() {
-        const modal = document.getElementById('changePasswordAuthModal');
-        modal.classList.add('active');
-        const input = document.getElementById('changePasswordAuthInput');
-        input.value = '';
-        document.getElementById('changePasswordAuthError').innerText = '';
-        setTimeout(() => input.focus(), 100);
-    };
-
-    window.closeChangePasswordAuthModal = function() {
-        document.getElementById('changePasswordAuthModal').classList.remove('active');
-    };
-
-    window.confirmChangePasswordAuth = function() {
-        const input = document.getElementById('changePasswordAuthInput');
-        const errorDiv = document.getElementById('changePasswordAuthError');
-        const password = input.value.trim();
-
-        if (password !== MASTER_PASSWORD) {
-            errorDiv.innerText = '❌ Неверный мастер-пароль!';
+    document.getElementById('authModalConfirm').addEventListener('click', () => {
+        const input = document.getElementById('authPwInput');
+        const errDiv = document.getElementById('authPwError');
+        if (input.value.trim() !== MASTER_PASSWORD) {
+            errDiv.textContent = '❌ Неверный мастер-пароль!';
             input.classList.add('shake');
             setTimeout(() => input.classList.remove('shake'), 500);
             input.value = '';
             input.focus();
             return;
         }
+        document.getElementById('authModal').classList.remove('active');
+        openChangePwPanel();
+    });
 
-        closeChangePasswordAuthModal();
-        openChangePasswordPanelModal();
-    };
+    document.getElementById('authPwInput').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') document.getElementById('authModalConfirm').click();
+    });
 
-    window.openChangePasswordPanelModal = function() {
-        updatePasswordLabels();
-        document.getElementById('newDeletePassword').value = '';
-        document.getElementById('newSecretPassword').value = '';
-        document.getElementById('changePasswordError').innerText = '';
-        document.getElementById('changePasswordSuccess').innerText = '';
-        document.getElementById('changePasswordPanelModal').classList.add('active');
-        setTimeout(() => document.getElementById('newDeletePassword').focus(), 100);
-    };
+    function openChangePwPanel() {
+        const fields = document.getElementById('pwChangeFields');
+        fields.innerHTML = `
+            <label>Пароль удаления <span class="current-pw">(текущий: ${maskPw(deletePassword)})</span></label>
+            <input type="text" id="newDelPw" placeholder="Новый пароль удаления" maxlength="20" autocomplete="off">
+            <label>Пароль секретного чата <span class="current-pw">(текущий: ${maskPw(secretPassword)})</span></label>
+            <input type="text" id="newSecPw" placeholder="Новый пароль секретного чата" maxlength="10" autocomplete="off">
+            <label>Пароль долгов <span class="current-pw">(текущий: ${maskPw(debtsPassword)})</span></label>
+            <input type="text" id="newDebtsPw2" placeholder="Новый пароль долгов" maxlength="10" autocomplete="off">
+        `;
+        document.getElementById('newDelPw').value = '';
+        document.getElementById('newSecPw').value = '';
+        document.getElementById('newDebtsPw2').value = '';
+        document.getElementById('changePwError').innerText = '';
+        document.getElementById('changePwSuccess').innerText = '';
+        document.getElementById('changePwModal').classList.add('active');
+        setTimeout(() => document.getElementById('newDelPw').focus(), 100);
+    }
 
-    window.closeChangePasswordPanelModal = function() {
-        document.getElementById('changePasswordPanelModal').classList.remove('active');
-    };
+    document.getElementById('changePwModalCancel').addEventListener('click', () => {
+        document.getElementById('changePwModal').classList.remove('active');
+    });
 
-    window.applyPasswordChanges = function() {
-        const errorDiv = document.getElementById('changePasswordError');
-        const successDiv = document.getElementById('changePasswordSuccess');
-        const newDel = document.getElementById('newDeletePassword').value.trim();
-        const newSec = document.getElementById('newSecretPassword').value.trim();
+    document.getElementById('changePwModalConfirm').addEventListener('click', () => {
+        const errDiv = document.getElementById('changePwError');
+        const sucDiv = document.getElementById('changePwSuccess');
+        const newDel = document.getElementById('newDelPw').value.trim();
+        const newSec = document.getElementById('newSecPw').value.trim();
+        const newDebts = document.getElementById('newDebtsPw2').value.trim();
 
-        errorDiv.innerText = '';
-        successDiv.innerText = '';
+        errDiv.textContent = '';
+        sucDiv.textContent = '';
 
-        // Валидация: оба пустых — ничего не делать
-        if (!newDel && !newSec) {
-            errorDiv.innerText = '⚠️ Введите хотя бы один новый пароль';
-            return;
-        }
-
-        // Проверка на пустой пароль
-        if (newDel === '' && document.getElementById('newDeletePassword').value !== '') {
-            errorDiv.innerText = '❌ Пароль не может быть пустым';
-            return;
-        }
-        if (newSec === '' && document.getElementById('newSecretPassword').value !== '') {
-            errorDiv.innerText = '❌ Пароль не может быть пустым';
-            return;
-        }
+        if (!newDel && !newSec && !newDebts) { errDiv.textContent = '⚠️ Введите хотя бы один новый пароль'; return; }
 
         let changed = [];
+        if (newDel) { deletePassword = newDel; localStorage.setItem('delete_pw', newDel); changed.push('удаления'); }
+        if (newSec) { secretPassword = newSec; localStorage.setItem('secret_pw', newSec); changed.push('секретного чата'); }
+        if (newDebts) { debtsPassword = newDebts; localStorage.setItem('debts_pw', newDebts); changed.push('долгов'); }
 
-        if (newDel) {
-            deletePassword = newDel;
-            localStorage.setItem('delete_pw', newDel);
-            changed.push('удаления');
+        sucDiv.textContent = '✅ Обновлено: ' + changed.join(', ');
+        showToast('🔑 Пароли обновлены!', 'success');
+        setTimeout(() => document.getElementById('changePwModal').classList.remove('active'), 1200);
+    });
+
+    // ===== Enter Chat =====
+    document.getElementById('enterChatBtn').addEventListener('click', () => {
+        document.body.classList.add('in-chat');
+        document.getElementById('secretBtnWrapper').style.display = 'block';
+    });
+
+    document.getElementById('backBtn').addEventListener('click', () => {
+        document.body.classList.remove('in-chat');
+        if (isSecretChat) exitSecretChat();
+        document.getElementById('secretBtnWrapper').style.display = 'none';
+    });
+
+    // Close modals on overlay click
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) overlay.classList.remove('active');
+        });
+    });
+
+    // ==================== CALCULATOR ====================
+    let calcDisplay = '0';
+    let calcExpr = '';
+    let calcNewNumber = true;
+    let calcOperator = null;
+    let calcPrev = null;
+
+    function resetCalc() {
+        calcDisplay = '0';
+        calcExpr = '';
+        calcNewNumber = true;
+        calcOperator = null;
+        calcPrev = null;
+        updateCalcDisplay();
+    }
+
+    function updateCalcDisplay() {
+        document.getElementById('calcResult').textContent = calcDisplay;
+        document.getElementById('calcExpression').textContent = calcExpr;
+    }
+
+    function calcInput(val) {
+        if (val === 'AC') {
+            resetCalc();
+            return;
+        }
+        if (val === '±') {
+            if (calcDisplay !== '0') {
+                calcDisplay = calcDisplay.startsWith('-') ? calcDisplay.slice(1) : '-' + calcDisplay;
+                updateCalcDisplay();
+            }
+            return;
+        }
+        if (val === '%') {
+            calcDisplay = String(parseFloat(calcDisplay) / 100);
+            updateCalcDisplay();
+            return;
+        }
+        if (val === '.') {
+            if (calcNewNumber) {
+                calcDisplay = '0.';
+                calcNewNumber = false;
+            } else if (!calcDisplay.includes('.')) {
+                calcDisplay += '.';
+            }
+            updateCalcDisplay();
+            return;
         }
 
-        if (newSec) {
-            secretPassword = newSec;
-            localStorage.setItem('secret_pw', newSec);
-            changed.push('секретного чата');
+        const ops = ['+', '-', '×', '÷'];
+        if (ops.includes(val)) {
+            if (calcOperator && !calcNewNumber) {
+                calcExecute();
+            }
+            calcPrev = parseFloat(calcDisplay);
+            calcOperator = val;
+            calcExpr = calcDisplay + ' ' + val;
+            calcNewNumber = true;
+            updateCalcDisplay();
+            return;
         }
 
-        updatePasswordLabels();
-        successDiv.innerText = '✅ Пароли обновлены: ' + changed.join(', ');
+        if (val === '=') {
+            if (calcOperator && calcPrev !== null) {
+                calcExecute();
+                calcExpr = '';
+                calcOperator = null;
+                calcPrev = null;
+                calcNewNumber = true;
+                updateCalcDisplay();
+            }
+            return;
+        }
 
-        // Закрыть через 1.5 секунды
-        setTimeout(() => {
-            closeChangePasswordPanelModal();
-        }, 1500);
+        // Number
+        if (calcNewNumber) {
+            calcDisplay = val;
+            calcNewNumber = false;
+        } else {
+            calcDisplay = calcDisplay === '0' ? val : calcDisplay + val;
+        }
+        updateCalcDisplay();
+    }
+
+    function calcExecute() {
+        const curr = parseFloat(calcDisplay);
+        let result;
+        switch (calcOperator) {
+            case '+': result = calcPrev + curr; break;
+            case '-': result = calcPrev - curr; break;
+            case '×': result = calcPrev * curr; break;
+            case '÷': result = curr === 0 ? 'Ошибка' : calcPrev / curr; break;
+            default: return;
+        }
+        if (typeof result === 'number') {
+            result = parseFloat(result.toFixed(10));
+            calcExpr = calcPrev + ' ' + calcOperator + ' ' + curr + ' =';
+        }
+        calcDisplay = String(result);
+        updateCalcDisplay();
+    }
+
+    // Build calculator buttons
+    const calcKeys = [
+        { text: 'AC', type: 'func' }, { text: '±', type: 'func' }, { text: '%', type: 'func' }, { text: '÷', type: 'op' },
+        { text: '7', type: 'num' }, { text: '8', type: 'num' }, { text: '9', type: 'num' }, { text: '×', type: 'op' },
+        { text: '4', type: 'num' }, { text: '5', type: 'num' }, { text: '6', type: 'num' }, { text: '-', type: 'op' },
+        { text: '1', type: 'num' }, { text: '2', type: 'num' }, { text: '3', type: 'num' }, { text: '+', type: 'op' },
+        { text: '0', type: 'num zero' }, { text: '.', type: 'num' }, { text: '=', type: 'equals' }
+    ];
+
+    const calcButtonsContainer = document.getElementById('calcButtons');
+    calcKeys.forEach(k => {
+        const btn = document.createElement('button');
+        btn.className = 'calc-key ' + k.type;
+        if (k.text === '0') btn.classList.add('zero');
+        btn.textContent = k.text;
+        btn.addEventListener('click', () => calcInput(k.text));
+        calcButtonsContainer.appendChild(btn);
+    });
+
+    document.getElementById('calcBackBtn').addEventListener('click', () => {
+        document.getElementById('calcScreen').classList.remove('active');
+    });
+
+    // ==================== PRICE LIST ====================
+    const defaultPrices = {
+        '⚡ Электромонтажные работы': [
+            { name: 'Установка розетки', unit: 'шт', price: 500 },
+            { name: 'Установка выключателя', unit: 'шт', price: 450 },
+            { name: 'Монтаж люстры/светильника', unit: 'шт', price: 1500 },
+            { name: 'Прокладка кабеля в штробе', unit: 'м.п.', price: 350 },
+            { name: 'Прокладка кабеля в гофре', unit: 'м.п.', price: 200 },
+            { name: 'Монтаж распределительной коробки', unit: 'шт', price: 600 },
+            { name: 'Установка электрощита', unit: 'шт', price: 5000 },
+            { name: 'Монтаж автомата', unit: 'шт', price: 400 },
+            { name: 'Монтаж УЗО/дифавтомата', unit: 'шт', price: 600 },
+            { name: 'Замена электропроводки (комната)', unit: 'комн', price: 8000 },
+            { name: 'Установка тёплого пола (электрич.)', unit: 'м²', price: 800 },
+            { name: 'Монтаж точечных светильников', unit: 'шт', price: 350 },
+            { name: 'Подключение электроплиты', unit: 'шт', price: 2000 },
+            { name: 'Подключение стиральной машины', unit: 'шт', price: 1500 },
+            { name: 'Подключение водонагревателя', unit: 'шт', price: 1500 },
+            { name: 'Демонтаж старой проводки', unit: 'м.п.', price: 150 },
+        ],
+        '🏠 Отделочные работы': [
+            { name: 'Штукатурка стен', unit: 'м²', price: 500 },
+            { name: 'Шпаклёвка стен (2 слоя)', unit: 'м²', price: 350 },
+            { name: 'Покраска стен', unit: 'м²', price: 250 },
+            { name: 'Поклейка обоев', unit: 'м²', price: 300 },
+            { name: 'Укладка плитки на пол', unit: 'м²', price: 1200 },
+            { name: 'Укладка плитки на стены', unit: 'м²', price: 1400 },
+            { name: 'Укладка ламината', unit: 'м²', price: 500 },
+            { name: 'Укладка линолеума', unit: 'м²', price: 250 },
+            { name: 'Монтаж натяжного потолка', unit: 'м²', price: 600 },
+            { name: 'Монтаж гипсокартона (стены)', unit: 'м²', price: 700 },
+            { name: 'Монтаж гипсокартона (потолок)', unit: 'м²', price: 800 },
+            { name: 'Стяжка пола', unit: 'м²', price: 600 },
+            { name: 'Установка двери межкомнатной', unit: 'шт', price: 3500 },
+            { name: 'Установка двери входной', unit: 'шт', price: 5000 },
+            { name: 'Монтаж плинтуса', unit: 'м.п.', price: 200 },
+            { name: 'Демонтаж старого покрытия', unit: 'м²', price: 150 },
+        ],
+        '🔧 Сантехнические работы': [
+            { name: 'Установка унитаза', unit: 'шт', price: 3000 },
+            { name: 'Установка раковины', unit: 'шт', price: 2000 },
+            { name: 'Установка ванны', unit: 'шт', price: 4000 },
+            { name: 'Установка смесителя', unit: 'шт', price: 1500 },
+            { name: 'Установка душевой кабины', unit: 'шт', price: 5000 },
+            { name: 'Прокладка труб (полипропилен)', unit: 'м.п.', price: 400 },
+            { name: 'Установка счётчиков воды', unit: 'шт', price: 1500 },
+            { name: 'Установка полотенцесушителя', unit: 'шт', price: 3000 },
+        ]
     };
 
-    // Кнопка смены паролей
-    document.getElementById('changePwBtn').addEventListener('click', () => {
-        openChangePasswordAuthModal();
-    });
+    function getPrices() {
+        const saved = localStorage.getItem('price_list');
+        return saved ? JSON.parse(saved) : defaultPrices;
+    }
 
-    // Закрытие модалок по клику на оверлей
-    document.getElementById('deletePasswordModal').addEventListener('click', (e) => {
-        if (e.target === document.getElementById('deletePasswordModal')) {
-            closeDeletePasswordModal();
+    function savePrices(prices) {
+        localStorage.setItem('price_list', JSON.stringify(prices));
+    }
+
+    function renderPrices() {
+        const prices = getPrices();
+        const content = document.getElementById('priceContent');
+        let html = '';
+
+        for (const [category, items] of Object.entries(prices)) {
+            html += `<div class="price-category">
+                <div class="price-category-title">${category}</div>`;
+            items.forEach(item => {
+                html += `<div class="price-item">
+                    <span class="price-item-name">${item.name}</span>
+                    <span class="price-item-unit">за ${item.unit}</span>
+                    <span class="price-item-value">${item.price.toLocaleString('ru')} ₽</span>
+                </div>`;
+            });
+            html += '</div>';
         }
+
+        html += `<button class="price-admin-btn" id="openPriceEditBtn">⚙️ Редактировать цены (админ)</button>`;
+        content.innerHTML = html;
+
+        document.getElementById('openPriceEditBtn').addEventListener('click', () => {
+            document.getElementById('priceAuthModal').classList.add('active');
+            document.getElementById('priceAuthPw').value = '';
+            document.getElementById('priceAuthError').innerText = '';
+            setTimeout(() => document.getElementById('priceAuthPw').focus(), 100);
+        });
+    }
+
+    document.getElementById('priceBackBtn').addEventListener('click', () => {
+        document.getElementById('priceScreen').classList.remove('active');
     });
 
-    document.getElementById('secretPasswordModal').addEventListener('click', (e) => {
-        if (e.target === document.getElementById('secretPasswordModal')) {
-            closeSecretPasswordModal();
+    // Price edit auth
+    document.getElementById('priceAuthCancel').addEventListener('click', () => {
+        document.getElementById('priceAuthModal').classList.remove('active');
+    });
+
+    document.getElementById('priceAuthConfirm').addEventListener('click', () => {
+        const input = document.getElementById('priceAuthPw');
+        const errDiv = document.getElementById('priceAuthError');
+        if (input.value.trim() !== MASTER_PASSWORD) {
+            errDiv.textContent = '❌ Неверный мастер-пароль!';
+            input.classList.add('shake');
+            setTimeout(() => input.classList.remove('shake'), 500);
+            input.value = '';
+            input.focus();
+            return;
         }
+        document.getElementById('priceAuthModal').classList.remove('active');
+        openPriceEditModal();
     });
 
-    document.getElementById('changePasswordAuthModal').addEventListener('click', (e) => {
-        if (e.target === document.getElementById('changePasswordAuthModal')) {
-            closeChangePasswordAuthModal();
+    document.getElementById('priceAuthPw').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') document.getElementById('priceAuthConfirm').click();
+    });
+
+    function openPriceEditModal() {
+        const prices = getPrices();
+        const list = document.getElementById('priceEditList');
+        let html = '';
+
+        for (const [category, items] of Object.entries(prices)) {
+            html += `<div style="font-size:13px;font-weight:700;color:#f59e0b;margin:12px 0 6px;">${category}</div>`;
+            items.forEach((item, idx) => {
+                html += `<div class="price-edit-item">
+                    <label>${item.name} (${item.unit})</label>
+                    <input type="number" data-cat="${category}" data-idx="${idx}" value="${item.price}" min="0">
+                </div>`;
+            });
         }
+
+        list.innerHTML = html;
+        document.getElementById('priceEditError').innerText = '';
+        document.getElementById('priceEditSuccess').innerText = '';
+        document.getElementById('priceEditModal').classList.add('active');
+    }
+
+    document.getElementById('priceEditCancel').addEventListener('click', () => {
+        document.getElementById('priceEditModal').classList.remove('active');
     });
 
-    document.getElementById('changePasswordPanelModal').addEventListener('click', (e) => {
-        if (e.target === document.getElementById('changePasswordPanelModal')) {
-            closeChangePasswordPanelModal();
+    document.getElementById('priceEditConfirm').addEventListener('click', () => {
+        const prices = getPrices();
+        const inputs = document.querySelectorAll('#priceEditList input[type="number"]');
+        inputs.forEach(inp => {
+            const cat = inp.dataset.cat;
+            const idx = parseInt(inp.dataset.idx);
+            prices[cat][idx].price = parseInt(inp.value) || 0;
+        });
+        savePrices(prices);
+        document.getElementById('priceEditSuccess').innerText = '✅ Цены обновлены!';
+        showToast('✅ Прайс-лист обновлён!', 'success');
+        setTimeout(() => {
+            document.getElementById('priceEditModal').classList.remove('active');
+            renderPrices();
+        }, 800);
+    });
+
+    // ==================== DEBTS TRACKER ====================
+    function getDebts() {
+        const saved = localStorage.getItem('debts_data');
+        return saved ? JSON.parse(saved) : { owesMe: [], iOwe: [] };
+    }
+
+    function saveDebts(data) {
+        localStorage.setItem('debts_data', JSON.stringify(data));
+    }
+
+    function renderDebts() {
+        const debts = getDebts();
+        const content = document.getElementById('debtsContent');
+
+        const totalOwesMe = debts.owesMe.reduce((s, d) => s + (d.amount || 0), 0);
+        const totalIOwe = debts.iOwe.reduce((s, d) => s + (d.amount || 0), 0);
+
+        let html = `
+        <div class="debts-summary">
+            <div class="debts-total-card owes-me">
+                <div class="label">Мне должны</div>
+                <div class="amount">${totalOwesMe.toLocaleString('ru')} <span class="currency">₽</span></div>
+            </div>
+            <div class="debts-total-card i-owe">
+                <div class="label">Я должен</div>
+                <div class="amount">${totalIOwe.toLocaleString('ru')} <span class="currency">₽</span></div>
+            </div>
+        </div>
+
+        <div class="add-debt-form">
+            <h4>➕ Добавить запись</h4>
+            <div class="form-row">
+                <input type="text" id="debtName" placeholder="Имя">
+                <input type="number" id="debtAmount" placeholder="Сумма (₽)" min="0">
+            </div>
+            <div class="form-row">
+                <select id="debtType">
+                    <option value="owesMe">Мне должны 💚</option>
+                    <option value="iOwe">Я должен ❤️</option>
+                </select>
+            </div>
+            <div class="form-row">
+                <input type="text" id="debtDesc" placeholder="Описание (необязательно)">
+            </div>
+            <button class="add-debt-btn" id="addDebtBtn">💾 Добавить</button>
+        </div>`;
+
+        // Owes Me section
+        html += `<div class="debts-section">
+            <div class="debts-section-title green">💚 Мне должны (${debts.owesMe.length})</div>`;
+        if (debts.owesMe.length === 0) {
+            html += `<div style="text-align:center;color:var(--text-muted);font-size:13px;padding:20px;">Записей нет</div>`;
         }
+        debts.owesMe.forEach((d, i) => {
+            html += `<div class="debt-item">
+                <div class="debt-info">
+                    <div class="debt-name">${escapeHtml(d.name)}</div>
+                    <div class="debt-desc">${escapeHtml(d.description || '')}</div>
+                </div>
+                <span class="debt-amount green">${d.amount.toLocaleString('ru')} ₽</span>
+                <button class="debt-delete-btn" data-type="owesMe" data-idx="${i}">✕</button>
+            </div>`;
+        });
+        html += '</div>';
+
+        // I Owe section
+        html += `<div class="debts-section">
+            <div class="debts-section-title red">❤️ Я должен (${debts.iOwe.length})</div>`;
+        if (debts.iOwe.length === 0) {
+            html += `<div style="text-align:center;color:var(--text-muted);font-size:13px;padding:20px;">Записей нет</div>`;
+        }
+        debts.iOwe.forEach((d, i) => {
+            html += `<div class="debt-item">
+                <div class="debt-info">
+                    <div class="debt-name">${escapeHtml(d.name)}</div>
+                    <div class="debt-desc">${escapeHtml(d.description || '')}</div>
+                </div>
+                <span class="debt-amount red">${d.amount.toLocaleString('ru')} ₽</span>
+                <button class="debt-delete-btn" data-type="iOwe" data-idx="${i}">✕</button>
+            </div>`;
+        });
+        html += '</div>';
+
+        html += `<button class="debts-admin-btn" id="changeDebtsPwBtn">🔑 Изменить пароль</button>`;
+
+        content.innerHTML = html;
+
+        // Add debt
+        document.getElementById('addDebtBtn').addEventListener('click', () => {
+            const name = document.getElementById('debtName').value.trim();
+            const amount = parseFloat(document.getElementById('debtAmount').value) || 0;
+            const type = document.getElementById('debtType').value;
+            const desc = document.getElementById('debtDesc').value.trim();
+
+            if (!name || amount <= 0) {
+                showToast('⚠️ Введите имя и сумму', 'error');
+                return;
+            }
+
+            const debts = getDebts();
+            debts[type].push({ name, amount, description: desc, date: new Date().toISOString() });
+            saveDebts(debts);
+            renderDebts();
+            showToast('✅ Запись добавлена!', 'success');
+        });
+
+        // Delete debt
+        content.querySelectorAll('.debt-delete-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const type = btn.dataset.type;
+                const idx = parseInt(btn.dataset.idx);
+                const debts = getDebts();
+                debts[type].splice(idx, 1);
+                saveDebts(debts);
+                renderDebts();
+                showToast('🗑️ Запись удалена', 'info');
+            });
+        });
+
+        // Change password button
+        document.getElementById('changeDebtsPwBtn').addEventListener('click', () => {
+            document.getElementById('changeDebtsPwModal').classList.add('active');
+            document.getElementById('curDebtsPw').value = '';
+            document.getElementById('newDebtsPw').value = '';
+            document.getElementById('changeDebtsPwError').innerText = '';
+            document.getElementById('changeDebtsPwSuccess').innerText = '';
+            setTimeout(() => document.getElementById('curDebtsPw').focus(), 100);
+        });
+    }
+
+    // Debts password modal
+    document.getElementById('debtsPwModalCancel').addEventListener('click', () => {
+        document.getElementById('debtsPwModal').classList.remove('active');
     });
 
-    console.log("Чат готов. Убедитесь, что в Firebase Console:\n" +
-                "- Firestore Rules: allow read, write, delete;\n" +
-                "- Storage Rules: allow read, write;\n" +
-                "Или включен Test mode.\n" +
-                "Мастер-пароль для смены паролей: " + MASTER_PASSWORD);
+    document.getElementById('debtsPwModalConfirm').addEventListener('click', () => {
+        const input = document.getElementById('debtsPwInput');
+        const errDiv = document.getElementById('debtsPwError');
+        if (input.value.trim() !== debtsPassword) {
+            errDiv.textContent = '❌ Неверный пароль!';
+            input.classList.add('shake');
+            setTimeout(() => input.classList.remove('shake'), 500);
+            input.value = '';
+            input.focus();
+            return;
+        }
+        document.getElementById('debtsPwModal').classList.remove('active');
+        document.getElementById('debtsScreen').classList.add('active');
+        renderDebts();
+    });
+
+    document.getElementById('debtsPwInput').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') document.getElementById('debtsPwModalConfirm').click();
+    });
+
+    document.getElementById('debtsBackBtn').addEventListener('click', () => {
+        document.getElementById('debtsScreen').classList.remove('active');
+    });
+
+    // Change debts password
+    document.getElementById('changeDebtsPwCancel').addEventListener('click', () => {
+        document.getElementById('changeDebtsPwModal').classList.remove('active');
+    });
+
+    document.getElementById('changeDebtsPwConfirm').addEventListener('click', () => {
+        const curInput = document.getElementById('curDebtsPw');
+        const newInput = document.getElementById('newDebtsPw');
+        const errDiv = document.getElementById('changeDebtsPwError');
+        const sucDiv = document.getElementById('changeDebtsPwSuccess');
+
+        if (curInput.value.trim() !== debtsPassword) {
+            errDiv.textContent = '❌ Неверный текущий пароль!';
+            curInput.classList.add('shake');
+            setTimeout(() => curInput.classList.remove('shake'), 500);
+            curInput.value = '';
+            curInput.focus();
+            return;
+        }
+
+        const newPw = newInput.value.trim();
+        if (!newPw) {
+            errDiv.textContent = '⚠️ Введите новый пароль';
+            newInput.focus();
+            return;
+        }
+
+        debtsPassword = newPw;
+        localStorage.setItem('debts_pw', newPw);
+        sucDiv.textContent = '✅ Пароль обновлён!';
+        showToast('🔑 Пароль долгов обновлён!', 'success');
+        setTimeout(() => {
+            document.getElementById('changeDebtsPwModal').classList.remove('active');
+        }, 1000);
+    });
+
+    console.log('✅ WhatsApp Clone готов!');
 </script>
 </body>
 </html>
